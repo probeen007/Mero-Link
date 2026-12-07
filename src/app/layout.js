@@ -17,6 +17,8 @@ export const metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   manifest: '/manifest.json',
+  // SVG favicon (switches ink for dark mode); icon.js and apple-icon.js add the PNG sizes.
+  icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }] },
   category: 'social',
   keywords: ['link in bio', 'linktree alternative', 'link in bio Nepal', 'bio link page', 'free link in bio', 'creator page'],
   formatDetection: { telephone: false, email: false, address: false },

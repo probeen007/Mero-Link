@@ -1,0 +1,8 @@
+/* An initials avatar drawn over the profile's fallback image, in the theme's own button colours.
+   Set --ini on a wrapper with class ml-initials, e.g. style={{ '--ini': '"AB"' }}. */
+.ml-initials .ml-avatar { position: relative; background: var(--p-card); }
+.ml-initials .ml-avatar img { opacity: 0; }
+.ml-initials .ml-avatar::after {
+  content: var(--ini); position: absolute; inset: 0; display: grid; place-items: center;
+  color: var(--p-card-fg); font-family: var(--p-font-display); font-weight: 800; font-size: 2.4rem; letter-spacing: -0.02em;
+}

@@ -140,13 +140,5 @@ export function EmptyState({ icon: Icon, title, children, action }) {
   );
 }
 
-export function Logo({ className, compact = false }) {
-  return (
-    <span className={clsx('inline-flex items-center gap-2 font-display text-xl font-extrabold tracking-tight', className)}>
-      <span className="grid h-8 w-8 place-items-center rounded-[10px] border-2 border-ink bg-accent text-on-sticker shadow-sticker-sm">
-        <span className="text-base leading-none">m</span>
-      </span>
-      {compact ? <span className="sr-only">Mero Link</span> : 'mero link'}
-    </span>
-  );
-}
+// The logo lives in components/brand (Thumbprint mark + wordmark); re-exported here so existing imports keep working.
+export { Logo } from '@/components/brand';
