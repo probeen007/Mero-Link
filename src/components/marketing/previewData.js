@@ -21,9 +21,12 @@ export function parseWho(input) {
   const handleLike = !/\s/.test(clean) && /[._-]/.test(clean);
   const words = (handleLike ? clean.split(/[._-]+/) : clean.split(/\s+/)).filter(Boolean).slice(0, 4);
   const name = words.map(cap).join(' ');
-  const initials = words.slice(0, 2).map((w) => Array.from(w)[0].toUpperCase()).join('') || 'YN';
+  const initials = initialsOf(words);
   return { handle, name, initials };
 }
+
+// Up to two initials from a list of words; "YN" (your name) when there are none.
+export const initialsOf = (words) => words.slice(0, 2).map((w) => Array.from(w)[0].toUpperCase()).join('') || 'YN';
 
 export function previewPage({ name, theme, use }) {
   return {

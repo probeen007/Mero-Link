@@ -10,6 +10,7 @@ import { useInView, useReducedMotion } from 'framer-motion';
 import { PiPlayFill, PiPauseFill, PiCaretLeftBold, PiCaretRightBold, PiDotsSixVerticalBold, PiCopyBold, PiCheckBold, PiPlusBold } from 'react-icons/pi';
 import ProfileView from '@/components/profile/ProfileView';
 import PhoneFrame from '@/components/marketing/PhoneFrame';
+import { initialsOf } from '@/components/marketing/previewData';
 import '@/components/marketing/marketing.css';
 import { Badge, Button, Card, Field, Switch } from '@/components/ui';
 import { THEMES } from '@/libs/themes';
@@ -140,7 +141,7 @@ export default function Tutorial({ className }) {
   const c = CHAPTERS[s.ch];
   const v = stateFor(s.ch, s.tick);
   const page = { displayName: v.name, bio: v.bio, theme: v.theme, bgMode: 'theme', linkStyle: 'list', links: v.links, buttons: v.photo ? { instagram: 'https://instagram.com', whatsapp: 'https://wa.me' } : {} };
-  const initials = v.name.replace(/[^\p{L} ]/gu, '').trim().split(/\s+/).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join('') || 'YN';
+  const initials = initialsOf(v.name.replace(/[^\p{L} ]/gu, '').split(/\s+/).filter(Boolean));
 
   return (
     <div ref={boxRef} className={clsx('mx-auto w-full max-w-4xl', className)}>

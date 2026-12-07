@@ -7,6 +7,7 @@ import {
   PiImageBold, PiCursorClickBold, PiCaretDownBold, PiArrowUpBold, PiArrowDownBold,
 } from 'react-icons/pi';
 import { Button, Field, Switch } from '@/components/ui';
+import { normalizeUrl } from '@/libs/site';
 import { EmptyBox } from '@/components/art';
 import { useEditor } from './EditorProvider';
 import Checklist from './Checklist';
@@ -16,10 +17,6 @@ import TourButton from './Tour';
 import VideosEditor from './VideosEditor';
 
 const newKey = () => `l-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-
-function normalized(url) {
-  try { return new URL(url).href; } catch { return url; }
-}
 
 // Keyboard and screen-reader alternative to drag-and-drop.
 function MoveButtons({ onMove, first, last, label }) {
@@ -179,7 +176,7 @@ export default function LinksEditor() {
                   {l.type === 'header' ? (
                     <HeaderCard link={l} onChange={(p) => change(l.key, p)} onRemove={() => remove(l.key)} onMove={(d) => move(i, d)} first={i === 0} last={i === links.length - 1} autoFocus={fresh === l.key} />
                   ) : (
-                    <LinkCard link={l} onChange={(p) => change(l.key, p)} onRemove={() => remove(l.key)} onMove={(d) => move(i, d)} first={i === 0} last={i === links.length - 1} clicks={clicks[normalized(l.url)] || 0} autoFocus={fresh === l.key} />
+                    <LinkCard link={l} onChange={(p) => change(l.key, p)} onRemove={() => remove(l.key)} onMove={(d) => move(i, d)} first={i === 0} last={i === links.length - 1} clicks={clicks[normalizeUrl(l.url)] || 0} autoFocus={fresh === l.key} />
                   )}
                 </div>
               ))}

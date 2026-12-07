@@ -4,6 +4,7 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import dbConnect from '@/libs/mongoClient';
 import { Event } from '@/models/Event';
 import { Page } from '@/models/Page';
+import { normalizeUrl } from '@/libs/site';
 import { SOCIALS } from '@/libs/socials';
 import { Button, Card } from '@/components/ui';
 import { ChartOnPaper } from '@/components/art';
@@ -71,15 +72,14 @@ export default async function AnalyticsPage() {
   const ctr = views30 ? ((clicks30 / views30) * 100).toFixed(1) : '0.0';
 
   const clickMap = Object.fromEntries(perLink.map((r) => [r._id, r.n]));
-  const norm = (u) => { try { return new URL(u).href; } catch { return u; } };
   const linkRows = (page.links || [])
     .filter((l) => l.type !== 'header' && l.url)
-    .map((l) => ({ key: l.key, title: l.title || l.url, url: l.url, n: clickMap[norm(l.url)] || 0 }))
+    .map((l) => ({ key: l.key, title: l.title || l.url, url: l.url, n: clickMap[normalizeUrl(l.url)] || 0 }))
     .sort((a, b) => b.n - a.n);
   const max = Math.max(1, ...linkRows.map((r) => r.n));
   const socialRows = SOCIALS
     .filter((s) => page.buttons?.[s.key])
-    .map((s) => ({ ...s, n: clickMap[norm(page.buttons[s.key])] || 0 }))
+    .map((s) => ({ ...s, n: clickMap[normalizeUrl(page.buttons[s.key])] || 0 }))
     .filter((s) => s.n > 0)
     .sort((a, b) => b.n - a.n);
 
