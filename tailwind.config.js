@@ -33,6 +33,13 @@ module.exports = {
       borderRadius: {
         card: '1.5rem',
         field: '0.75rem',
+        // Radius scale: pill for controls, panel (card) 24px, tile 14px, poster 0.
+        panel: 'var(--r-panel)',
+        tile: 'var(--r-tile)',
+        poster: 'var(--r-poster)',
+      },
+      backgroundImage: {
+        halftone: 'radial-gradient(circle at center, currentColor var(--dot), transparent calc(var(--dot) + 0.5px))',
       },
       boxShadow: {
         sticker: '4px 4px 0 0 rgb(var(--ink))',
