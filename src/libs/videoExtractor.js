@@ -85,14 +85,6 @@ export function extractVideoInfo(url) {
 }
 
 /**
- * Validate video URL
- */
-export function isValidVideoUrl(url) {
-  if (!url || typeof url !== 'string') return false;
-  return extractVideoInfo(url) !== null;
-}
-
-/**
  * Get thumbnail URL (handles Vimeo async fetch)
  */
 export async function getThumbnailUrl(videoInfo) {
