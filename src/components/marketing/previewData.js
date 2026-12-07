@@ -7,7 +7,7 @@ export const USES = [
   { key: 'business', label: 'Business', themes: ['ledger', 'meridian', 'paper'], bio: 'What we do, how to reach us and where to start.', socials: ['linkedin'], links: [L('c1', 'Book a 30 minute call', null, true), L('c2', 'Services and prices'), L('c3', 'Send us a brief')] },
   { key: 'gaming', label: 'Gaming', themes: ['pixelquest', 'arcade', 'cosmos'], bio: 'Streams, clips and the community Discord.', socials: ['twitch', 'youtube', 'discord'], links: [L('d1', 'Watch live', null, true), L('d2', 'Join the Discord'), L('d3', 'Best clips')] },
   { key: 'wedding', label: 'Wedding', themes: ['soiree', 'sakura', 'gilded'], bio: 'Everything for the day, in one place for our guests.', socials: ['instagram', 'pinterest', 'whatsapp'], links: [L('e1', 'RSVP', 'Please reply soon', true), L('e2', 'Schedule and venue'), L('e3', 'Photos from the day')] },
-  { key: 'fitness', label: 'Fitness', themes: ['sprint', 'breathe', 'contour'], bio: 'Classes, plans and a free way to start.', socials: ['instagram', 'youtube'], links: [L('f1', 'Start the free plan', null, true), L('f2', 'Book a session'), L('f3', 'Class timetable')] },
+  { key: 'fitness', label: 'Fitness', themes: ['sprint', 'breathe', 'contour'], bio: 'Classes, plans and a free way to start.', socials: ['instagram', 'youtube'], links: [L('f1', 'Start the free program', null, true), L('f2', 'Book a session'), L('f3', 'Class timetable')] },
   { key: 'food', label: 'Food', themes: ['nightmarket', 'botanical', 'paper'], bio: 'Open hours, the menu and how to reserve.', socials: ['instagram', 'whatsapp'], links: [L('g1', "Today's menu", null, true), L('g2', 'Reserve a table'), L('g3', 'Catering')] },
 ];
 

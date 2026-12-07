@@ -19,7 +19,7 @@ const H2 = 'font-display text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading
 
 const TODAY = [
   { art: ThemeSwatches, title: `${N} themes and a builder`, body: 'Pick a theme, then change colours, fonts, buttons and backgrounds. Themes can animate, and they stop when a visitor asks their device for less motion.' },
-  { art: ChartOnPaper, title: 'A click rate for every link', body: 'Views, taps and click rate per link over the last 30 days, in the free plan.' },
+  { art: ChartOnPaper, title: 'A click rate for every link', body: 'Views, taps and click rate per link over the last 30 days. Free.' },
   { art: MusicVideo, title: 'Videos and music on the page', body: 'YouTube, Vimeo, Spotify and TikTok play where visitors are. They load only when someone taps play.' },
   { art: QrStall, title: 'A QR code and share card', body: 'Download a QR code for print and a share card for social posts, made from your page.' },
 ];
@@ -28,8 +28,8 @@ const ASK = [
   ['Can I see my page while I edit it?', 'Yes. The real page sits beside the editor and updates as you type, and changes save on their own.'],
   ['Can videos and music play on the page?', 'Yes, for YouTube, Vimeo, Spotify and TikTok.'],
   ['Do I get numbers for each link?', 'Yes. Views, taps and click rate per link, free.'],
-  ['Can I use my own domain?', 'Not yet. Your page lives at merolink.me/yourname. A custom domain is planned for a paid plan.'],
-  ['What does it cost?', 'The features on this page are free today. Paid plans are planned later and will be announced before anything changes.'],
+  ['Can I use my own domain?', 'Not yet. Your page lives at merolink.me/yourname.'],
+  ['What does it cost?', 'Nothing. Mero Link is free and has no paid plans.'],
   ['Can I take my links with me?', 'Your links are text and URLs, so you can copy them out at any time.'],
 ];
 
@@ -44,7 +44,7 @@ const FAQ = [
   { q: 'Is Mero Link free?', a: `Yes. Unlimited links, all ${N} themes, videos and analytics are free.` },
   { q: 'Can I move my links from Linktree?', a: 'Yes. Paste each link into the Mero Link editor. Most pages take a few minutes to rebuild.' },
   { q: 'Will my old link keep working?', a: 'Your old page is a separate page. Change the link in your social bios once your Mero Link page is ready.' },
-  { q: 'What does Linktree offer for free?', a: "That changes over time, so check Linktree's own pricing page before you decide. We would rather you compare with current facts." },
+  { q: 'What does Linktree offer for free?', a: "That changes over time, so check Linktree's own site before you decide. We would rather you compare with current facts." },
 ];
 
 export default function LinktreeAlternative() {
@@ -84,7 +84,7 @@ export default function LinktreeAlternative() {
         <div className="shell">
           <Reveal>
             <h2 id="ask-h" className={`${H2} max-w-3xl`}>Questions to ask any link in bio tool</h2>
-            <p className="mt-4 max-w-xl text-lg text-muted">Here are our answers. Ask the same of the others, using their current plans.</p>
+            <p className="mt-4 max-w-xl text-lg text-muted">Here are our answers. Ask the same of the others, using what they offer today.</p>
           </Reveal>
           <dl className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
             {ASK.map(([q, a]) => (
