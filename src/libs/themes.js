@@ -54,7 +54,7 @@ export const BG_MODES = ['theme', 'color', 'gradient', 'image'];
 
 // ---- Resolution ------------------------------------------------------------
 
-const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
+export const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 
 function readableOn(hex) {
   let h = hex.slice(1);

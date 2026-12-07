@@ -1,13 +1,13 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { signOut } from 'next-auth/react';
-import toast from 'react-hot-toast';
 import { PiCopyBold, PiDownloadSimpleBold, PiShareNetworkBold, PiSealCheckFill, PiSignOutBold, PiEnvelopeSimpleBold } from 'react-icons/pi';
 import { Button, Card, Field } from '@/components/ui';
 import { VERIFY_EMAIL } from '@/libs/site';
 import { useEditor } from './EditorProvider';
 import IdCard from './IdCard';
 import { markShared } from './storage';
+import { copyPageLink } from './CopyLink';
 
 function Counter({ value, max }) {
   return <span className={value.length > max * 0.9 ? 'text-accent-text' : ''}>{value.length}/{max}</span>;
@@ -24,9 +24,7 @@ function ShareCard() {
     ).catch(() => {});
   }, [url]);
 
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(url); toast.success('Link copied'); markShared(uri); } catch { toast.error('Could not copy'); }
-  };
+  const copy = () => copyPageLink(uri);
   const share = async () => {
     if (navigator.share) {
       try { await navigator.share({ title: 'My Mero Link', url }); markShared(uri); } catch {}

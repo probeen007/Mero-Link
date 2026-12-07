@@ -5,12 +5,11 @@ import { Page } from "@/models/Page";
 import { User } from "@/models/User";
 import dbConnect from "@/libs/mongoClient";
 import { cache, cacheKey } from "@/libs/cache";
-import { THEMES, BUTTON_STYLES, RADII, GRADIENTS, BG_MODES } from "@/libs/themes";
+import { THEMES, BUTTON_STYLES, RADII, GRADIENTS, BG_MODES, HEX } from "@/libs/themes";
 import { FONT_CHOICES } from "@/libs/fontChoices";
 import { SOCIAL_MAP } from "@/libs/socials";
 import { extractVideoInfo, sanitizeVideoUrl, generateVideoId } from "@/libs/videoExtractor";
 
-const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 const str = (v, max = 500) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 function httpUrl(v) {

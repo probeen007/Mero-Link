@@ -5,6 +5,7 @@ import { PiDownloadSimpleBold, PiShareNetworkBold } from 'react-icons/pi';
 import { Button, Skeleton } from '@/components/ui';
 import { useEditor } from './EditorProvider';
 import { markShared } from './storage';
+import { copyPageLink } from './CopyLink';
 
 // The image comes from /api/card/<uri>?variant=id (built by the brand ticket); this only links to it.
 export default function IdCard() {
@@ -28,9 +29,7 @@ export default function IdCard() {
         await navigator.share({ title: 'My digital ID', url });
         markShared(uri);
       } else {
-        await navigator.clipboard.writeText(url);
-        toast.success('Link copied');
-        markShared(uri);
+        await copyPageLink(uri);
       }
     } catch (e) {
       if (e?.name !== 'AbortError') toast.error('Could not share');
