@@ -17,9 +17,9 @@ import { THEMES } from '@/libs/themes';
 const TICK = 600;
 const HANDLE = 'mira.clay';
 const LINKS = [
-  { key: 't1', title: 'Shop the new mugs', url: 'https://example.com/shop', featured: true },
-  { key: 't2', title: 'Saturday pottery class', subtitle: '6 seats per class', url: 'https://example.com/class' },
-  { key: 't3', title: 'Wholesale enquiries', url: 'https://example.com/wholesale' },
+  { key: 't1', title: 'Shop the mugs', url: 'https://example.com/shop', featured: true },
+  { key: 't2', title: 'Pottery class', subtitle: '6 seats per class', url: 'https://example.com/class' },
+  { key: 't3', title: 'Wholesale', url: 'https://example.com/wholesale' },
 ];
 const THEME_PICKS = ['paper', 'sticker', 'botanical'];
 
