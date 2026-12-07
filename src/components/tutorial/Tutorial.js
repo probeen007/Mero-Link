@@ -10,7 +10,7 @@ import { useInView, useReducedMotion } from 'framer-motion';
 import { PiPlayFill, PiPauseFill, PiCaretLeftBold, PiCaretRightBold, PiDotsSixVerticalBold, PiCopyBold, PiCheckBold, PiPlusBold } from 'react-icons/pi';
 import ProfileView from '@/components/profile/ProfileView';
 import PhoneFrame from '@/components/marketing/PhoneFrame';
-import { initialsOf } from '@/components/marketing/previewData';
+import { initialsOf } from '@/libs/text';
 import '@/components/marketing/marketing.css';
 import { Badge, Button, Card, Field, Switch } from '@/components/ui';
 import { THEMES } from '@/libs/themes';

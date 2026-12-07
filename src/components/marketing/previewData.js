@@ -1,3 +1,4 @@
+import { initialsOf } from '@/libs/text';
 // What the live name preview shows: a made-up page built from the visitor's typed name. Nothing is stored.
 const L = (key, title, subtitle, featured) => ({ key, title, ...(subtitle && { subtitle }), url: `https://example.com/${key}`, ...(featured && { featured: true }) });
 
@@ -24,9 +25,6 @@ export function parseWho(input) {
   const initials = initialsOf(words);
   return { handle, name, initials };
 }
-
-// Up to two initials from a list of words; "YN" (your name) when there are none.
-export const initialsOf = (words) => words.slice(0, 2).map((w) => Array.from(w)[0].toUpperCase()).join('') || 'YN';
 
 export function previewPage({ name, theme, use }) {
   return {

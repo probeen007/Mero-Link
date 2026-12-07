@@ -4,7 +4,7 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import dbConnect from '@/libs/mongoClient';
 import { Event } from '@/models/Event';
 import { Page } from '@/models/Page';
-import { normalizeUrl } from '@/libs/site';
+import { normalizeUrl } from '@/libs/text';
 import { SOCIALS } from '@/libs/socials';
 import { Button, Card } from '@/components/ui';
 import { ChartOnPaper } from '@/components/art';

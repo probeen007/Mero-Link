@@ -7,7 +7,7 @@ import {
   PiImageBold, PiCursorClickBold, PiCaretDownBold, PiArrowUpBold, PiArrowDownBold,
 } from 'react-icons/pi';
 import { Button, Field, Switch } from '@/components/ui';
-import { normalizeUrl } from '@/libs/site';
+import { normalizeUrl } from '@/libs/text';
 import { EmptyBox } from '@/components/art';
 import { useEditor } from './EditorProvider';
 import Checklist from './Checklist';
