@@ -1,7 +1,7 @@
 {
   "name": "Mero Link",
   "short_name": "Mero Link",
-  "description": "Free link in bio with animated themes, videos and analytics.",
+  "description": "One link for all of you: your socials, videos, shop and work on one page that is yours.",
   "start_url": "/account",
   "display": "standalone",
   "background_color": "#FAFAF8",
@@ -9,8 +9,9 @@
   "lang": "en",
   "scope": "/",
   "icons": [
-    { "src": "/icon-192x192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }
