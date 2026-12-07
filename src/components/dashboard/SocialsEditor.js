@@ -17,9 +17,9 @@ export default function SocialsEditor() {
   };
 
   return (
-    <section aria-labelledby="socials-h">
-      <h2 id="socials-h" className="font-display text-xl font-bold">Social icons</h2>
-      <p className="mt-1 text-sm text-muted">Shown as a row of icons under your bio.</p>
+    <section aria-labelledby="socials-h" className="scroll-mt-24">
+      <h2 id="socials-h" className="font-display text-xl font-bold">Where else you are</h2>
+      <p className="mt-1 text-sm text-muted">Your socials show as a row of icons under your bio. Tap one to add it.</p>
 
       {active.length > 0 && (
         <ul className="mt-5 grid gap-2">

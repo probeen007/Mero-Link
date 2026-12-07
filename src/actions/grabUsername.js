@@ -3,6 +3,7 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { Page } from "@/models/Page";
 import dbConnect from "@/libs/mongoClient";
 import { getServerSession } from "next-auth";
+import { THEMES } from "@/libs/themes";
 
 // Anything that is (or may become) a top-level route can't be a username.
 const RESERVED_USERNAMES = new Set([
@@ -34,6 +35,10 @@ export default async function grabUsername(formData) {
   const problem = validate(username);
   if (problem) return { success: false, message: problem };
 
+  // Optional starting theme (from ?theme= on the way in). Anything that is not a real theme key is ignored.
+  const wanted = String(formData.get('theme') || '');
+  const theme = Object.hasOwn(THEMES, wanted) ? wanted : undefined;
+
   const session = await getServerSession(authOptions);
   if (!session?.user?.email) return { success: false, message: 'Please sign in first.' };
 
@@ -44,7 +49,7 @@ export default async function grabUsername(formData) {
   }
 
   try {
-    const page = await Page.create({ uri: username, owner: session.user.email, displayName: session.user.name || '' });
+    const page = await Page.create({ uri: username, owner: session.user.email, displayName: session.user.name || '', ...(theme && { theme }) });
     return { success: true, uri: page.uri };
   } catch {
     // Unique index race: someone grabbed it a moment ago.

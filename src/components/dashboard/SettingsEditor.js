@@ -6,6 +6,8 @@ import { PiCopyBold, PiDownloadSimpleBold, PiShareNetworkBold, PiSealCheckFill, 
 import { Button, Card, Field } from '@/components/ui';
 import { VERIFY_EMAIL } from '@/libs/site';
 import { useEditor } from './EditorProvider';
+import IdCard from './IdCard';
+import { markShared } from './storage';
 
 function Counter({ value, max }) {
   return <span className={value.length > max * 0.9 ? 'text-accent-text' : ''}>{value.length}/{max}</span>;
@@ -23,11 +25,11 @@ function ShareCard() {
   }, [url]);
 
   const copy = async () => {
-    try { await navigator.clipboard.writeText(url); toast.success('Link copied'); } catch { toast.error('Could not copy'); }
+    try { await navigator.clipboard.writeText(url); toast.success('Link copied'); markShared(uri); } catch { toast.error('Could not copy'); }
   };
   const share = async () => {
     if (navigator.share) {
-      try { await navigator.share({ title: 'My Mero Link', url }); } catch {}
+      try { await navigator.share({ title: 'My Mero Link', url }); markShared(uri); } catch {}
     } else copy();
   };
 
@@ -45,9 +47,9 @@ function ShareCard() {
             <Button size="sm" onClick={share}><PiShareNetworkBold aria-hidden /> Share</Button>
             <Button size="sm" variant="secondary" onClick={copy}><PiCopyBold aria-hidden /> Copy link</Button>
             {qr && <Button size="sm" variant="secondary" href={qr} download={`merolink-${uri}-qr.png`}><PiDownloadSimpleBold aria-hidden /> QR code</Button>}
-            <Button size="sm" variant="secondary" href={`/api/card/${uri}`} download={`merolink-${uri}-card.png`} target="_blank"><PiDownloadSimpleBold aria-hidden /> Share card</Button>
+            <Button size="sm" variant="secondary" href={`/api/card/${uri}`} download={`merolink-${uri}-card.png`} target="_blank"><PiDownloadSimpleBold aria-hidden /> Social preview</Button>
           </div>
-          <p className="text-sm text-muted">The share card is the preview people see when your link is posted on WhatsApp, X or Facebook.</p>
+          <p className="text-sm text-muted">The social preview is the image people see when your link is posted on WhatsApp, X or Facebook.</p>
         </div>
       </div>
     </Card>
@@ -60,16 +62,16 @@ export default function SettingsEditor() {
   return (
     <div className="grid gap-8">
       <div>
-        <h1 className="font-display text-3xl font-extrabold tracking-tight">Settings</h1>
-        <p className="mt-1 text-sm text-muted">Your name, photo and bio as visitors see them.</p>
+        <h1 className="font-display text-3xl font-extrabold tracking-tight">You, as people see you</h1>
+        <p className="mt-1 text-sm text-muted">Your name, photo and bio. This is the top of your digital identity.</p>
       </div>
 
       <Card className="grid gap-5 p-5 sm:p-6">
         <div className="flex items-center gap-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={draft.avatar || '/icon-192x192.png'} alt="" className="h-20 w-20 shrink-0 rounded-full border border-line object-cover" />
-          <Field label="Profile photo URL" htmlFor="avatar" hint="Paste a direct image link. Your Google photo is used by default." className="flex-1">
-            <input id="avatar" className="field" value={draft.avatar} onChange={(e) => update({ avatar: e.target.value.trim() })} inputMode="url" placeholder="https://..." />
+          <Field label="Profile photo link" htmlFor="avatar" hint="A direct image link. Your Google photo is used by default." error={draft.avatar && !/^https?:\/\/\S+\.\S/.test(draft.avatar) ? 'Start with https:// so the photo can load.' : undefined} className="min-w-0 flex-1">
+            <input id="avatar" className="field" aria-invalid={draft.avatar && !/^https?:\/\/\S+\.\S/.test(draft.avatar) ? true : undefined} value={draft.avatar} onChange={(e) => update({ avatar: e.target.value.trim() })} inputMode="url" placeholder="https://..." />
           </Field>
         </div>
         <Field label="Display name" htmlFor="displayName">
@@ -82,6 +84,8 @@ export default function SettingsEditor() {
           <textarea id="bio" className="field min-h-28 resize-y" value={draft.bio} maxLength={300} onChange={(e) => update({ bio: e.target.value })} placeholder="What you do, in a sentence or two." />
         </Field>
       </Card>
+
+      <IdCard />
 
       <ShareCard />
 

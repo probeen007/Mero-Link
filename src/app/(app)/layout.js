@@ -28,9 +28,12 @@ export default async function AppLayout({ children }) {
 
   if (!page) return <ClaimUsername name={session.user.name} />;
 
-  const clickRows = await Event.aggregate([
-    { $match: { page: page.uri, type: 'click' } },
-    { $group: { _id: '$uri', count: { $sum: 1 } } },
+  const [clickRows, views] = await Promise.all([
+    Event.aggregate([
+      { $match: { page: page.uri, type: 'click' } },
+      { $group: { _id: '$uri', count: { $sum: 1 } } },
+    ]),
+    Event.countDocuments({ page: page.uri, type: 'view' }),
   ]);
   const clicks = Object.fromEntries(clickRows.map((r) => [r._id, r.count]));
 
@@ -39,6 +42,7 @@ export default async function AppLayout({ children }) {
       page={serializePage(page)}
       user={{ ...serializeUser(user), name: session.user.name || '', email: session.user.email }}
       clicks={clicks}
+      views={views}
     >
       <Toaster position="bottom-center" toastOptions={{ className: '!rounded-full !bg-ink !text-bg !text-sm !font-medium' }} />
       <Shell>{children}</Shell>

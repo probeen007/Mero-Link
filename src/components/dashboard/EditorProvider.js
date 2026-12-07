@@ -7,7 +7,7 @@ import { savePage } from '@/actions/pageActions';
 const EditorContext = createContext(null);
 const SAVE_DELAY = 700;
 
-export function EditorProvider({ page, user, clicks, children }) {
+export function EditorProvider({ page, user, clicks, views = 0, children }) {
   const [draft, setDraft] = useState(() => ({
     displayName: page.displayName || '',
     location: page.location || '',
@@ -80,10 +80,11 @@ export function EditorProvider({ page, user, clicks, children }) {
     uri: page.uri,
     user,
     clicks,
+    views,
     // Shape ProfileView expects.
     previewPage: { ...page, ...draft },
     previewUser: { ...user, image: draft.avatar },
-  }), [draft, update, status, flush, page, user, clicks]);
+  }), [draft, update, status, flush, page, user, clicks, views]);
 
   return <EditorContext.Provider value={value}>{children}</EditorContext.Provider>;
 }
