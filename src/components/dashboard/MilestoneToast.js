@@ -66,7 +66,7 @@ export default function Milestones() {
       transition={{ type: 'spring', stiffness: 160, damping: 16 }}
       className="print fixed inset-x-3 bottom-[4.75rem] z-30 mx-auto flex max-w-md items-center gap-3 overflow-hidden rounded-panel border-2 border-ink bg-butter p-3 pr-12 text-on-sticker shadow-sticker lg:bottom-6 lg:left-auto lg:right-6 lg:mx-0"
     >
-      <Pattern kind="confetti-print" className="pointer-events-none absolute inset-0 h-full w-full opacity-40" />
+      <Pattern kind="confetti-print" className="pointer-events-none absolute inset-0 h-full w-full opacity-15" />
       <Character who={m.who} className="relative h-20 w-16 shrink-0 text-ink" />
       <div className="relative">
         <p className="font-display text-lg font-extrabold leading-tight">{m.title}</p>
