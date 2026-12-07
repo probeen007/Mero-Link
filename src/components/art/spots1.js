@@ -1,5 +1,5 @@
 // Spot illustrations, set 1. 320 x 240 boards, two plates each (spot colour + ink line).
-import { Art, Spot, Ink, I, F } from './kit';
+import { Art, Spot, Ink, I, F, Part, limb } from './kit';
 
 const stadium = (x, y, w, h) => { const r = h / 2; return `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`; };
 const Ground = ({ h, x = 160, y = 220, rx = 110 }) => <ellipse cx={x} cy={y} rx={rx} ry="9" fill={h.ink} opacity="0.35" />;
@@ -61,29 +61,39 @@ export function ThemeSwatches({ className, title }) {
   );
 }
 
+
+// Paper stack with a curled corner, tape, a chart with halftone-shaded bars and a pencil.
 export function ChartOnPaper({ className, title }) {
-  const bars = [[68, 120, 'sky'], [108, 90, 'butter'], [148, 106, 'lime'], [188, 52, 'coral']];
+  const bars = [[78, 112, 'sky'], [116, 86, 'butter'], [154, 98, 'lime'], [192, 54, 'coral']];
   return (
     <Art viewBox="0 0 320 240" className={className} title={title}>
       {(h) => (
         <>
-          <g transform="rotate(-3 160 120)">
-            <Spot><F ink="paper" d="M40 24h210l30 30v166H40Z" /></Spot>
-            <rect x="48" y="60" width="224" height="150" fill={h.hatch} opacity="0.1" />
-            <Ink><I d="M40 24h210l30 30v166H40Z" /><I d="M250 24v30h30" /><I d="M58 70v130h200" /></Ink>
-            {bars.map(([x, top, ink]) => (
-              <g key={x}>
-                <Spot><F ink={ink} d={`M${x} 198V${198 - (198 - top) * 0.9}h30v${(198 - top) * 0.9}Z`} /></Spot>
-                <path d={`M${x + 22} ${198 - (198 - top) * 0.9}h8v${(198 - top) * 0.9}h-8Z`} fill={h.ink} opacity="0.55" />
-                <Ink w={2.2}><I d={`M${x} 198V${198 - (198 - top) * 0.9}h30v${(198 - top) * 0.9}`} /></Ink>
-              </g>
-            ))}
-            <Ink w={3}><I d="M72 150C100 140 118 120 146 126S196 92 236 66" className="text-accent" stroke="rgb(var(--accent))" /><I d="M222 64l16 0 -4 14" stroke="rgb(var(--accent))" /></Ink>
-            <Ink w={2}><I d="M70 38h70M70 48h44" /></Ink>
+          <ellipse cx="160" cy="226" rx="120" ry="8" fill={h.ink} opacity="0.3" />
+          <g transform="rotate(4 160 130)"><Part d="M44 36h206l22 22v168H44Z" ink="butter" /></g>
+          <g transform="rotate(-5 160 130)"><Part d="M40 30h206l24 24v170H40Z" ink="pink" /></g>
+          <g transform="rotate(-1 160 130)">
+            <Part d="M40 26h208l26 26v176H40Z" ink="paper" sh="M248 26l26 26h-26z" shade={h.ink} />
+            <path d="M48 62h218v158H48Z" fill={h.hatch} opacity="0.08" />
+            <Ink><I d="M248 26v26h26" /><I d="M60 70v138h202" /><I d="M60 108h6M60 144h6M60 180h6" strokeWidth="1.8" /></Ink>
+            <Ink w={2}><I d="M62 40h86M62 50h54" /></Ink>
+            {bars.map(([x, top, ink]) => {
+              const hh = 206 - top;
+              return (
+                <g key={x}>
+                  <Part d={`M${x} 206V${top}h30V206Z`} ink={ink} sh={`M${x + 20} 206V${top}h10V206Z`} shade={h.ink} />
+                </g>
+              );
+            })}
+            <Ink w={3.2}><I d="M74 156C102 148 122 126 148 130S196 96 244 70" stroke="rgb(var(--accent))" /><I d="M226 68l20-2-6 18" stroke="rgb(var(--accent))" /></Ink>
+            <circle cx="74" cy="156" r="3.6" className="fill-accent" /><circle cx="148" cy="130" r="3.6" className="fill-accent" />
           </g>
-          <g transform="rotate(-24 250 200)">
-            <Spot><F ink="butter" d="M190 192h84v14h-84Z" /><F ink="pink" d="M274 192l18 7-18 7Z" /></Spot>
-            <Ink w={2.2}><I d="M190 192h84v14h-84Z" /><I d="M274 192l18 7-18 7Z" /><I d="M206 192v14" /></Ink>
+          <Part d="M206 20h40v22h-40Z" ink="butter" over />
+          <g transform="rotate(-26 262 196)">
+            <Part d="M178 186h96v16h-96Z" ink="butter" sh="M178 196h96v6h-96Z" shade={h.ink} />
+            <Part d="M274 186l22 8-22 8Z" ink="s1" />
+            <Part d="M286 190l10 4-10 4Z" ink="navy" line={false} />
+            <Part d="M166 186h12v16h-12Z" ink="pink" />
           </g>
         </>
       )}
@@ -91,78 +101,89 @@ export function ChartOnPaper({ className, title }) {
   );
 }
 
-// QR code as hand-set modules: three finder squares plus a fixed scatter.
+// QR modules as hand-set cells: three finder squares plus a fixed scatter.
 const SCATTER = '0100110100011010010111001010011101101';
 function Qr({ x, y, s }) {
-  const n = 9, m = s / n, cells = [];
+  const n = 9; const m = s / n; const cells = [];
   const finder = (i, j) => (i < 3 && j < 3) || (i > 5 && j < 3) || (i < 3 && j > 5);
   for (let i = 0; i < n; i += 1) for (let j = 0; j < n; j += 1) {
     if (finder(i, j)) continue;
     if (SCATTER[(i * 7 + j * 3) % SCATTER.length] === '1') cells.push(<rect key={`${i}-${j}`} x={x + i * m} y={y + j * m} width={m} height={m} fill="currentColor" stroke="none" />);
   }
-  const fz = (i, j) => <g key={`f${i}${j}`}><rect x={x + i * m + 1} y={y + j * m + 1} width={3 * m - 2} height={3 * m - 2} strokeWidth="2" /><rect x={x + i * m + m} y={y + j * m + m} width={m} height={m} fill="currentColor" /></g>;
+  const fz = (i, j) => <g key={`f${i}${j}`}><rect x={x + i * m + 1.2} y={y + j * m + 1.2} width={3 * m - 2.4} height={3 * m - 2.4} strokeWidth="2.4" /><rect x={x + i * m + m} y={y + j * m + m} width={m} height={m} fill="currentColor" /></g>;
   return <g>{cells}{fz(0, 0)}{fz(6, 0)}{fz(0, 6)}</g>;
 }
 
+// A shop counter with an awning, a QR card on a stand, and a customer scanning it.
 export function QrStall({ className, title }) {
   return (
-    <Art viewBox="0 0 320 240" className={className} title={title}>
+    <Art viewBox="0 0 320 248" className={className} title={title}>
       {(h) => (
         <>
-          <Ground h={h} y="226" />
-          <Spot>
-            <F ink="paper" d="M70 86h180v96H70Z" />
-            <F ink="butter" d="M60 190h200v30H60Z" />
-          </Spot>
-          {/* awning: five scalloped stripes */}
+          <ellipse cx="190" cy="228" rx="128" ry="8" fill={h.ink} opacity="0.3" />
+          {/* back wall + posts */}
+          <Part d="M118 70h192v150H118Z" ink="sky" sh="M118 70h192v26H118Z" shade={h.ink} />
+          <Ink w={3}><I d="M126 70v150M302 70v150" /></Ink>
+          {/* shelf goods */}
+          <Part d="M140 118h50v8h-50Z" ink="butter" /><Part d="M146 96h14v22h-14Z" ink="pink" /><Part d="M164 100h12v18h-12Z" ink="lime" /><Part d="M254 118h40v8h-40Z" ink="butter" /><Part d="M262 98a10 10 0 1 1 0.1 0Z" ink="coral" />
+          {/* awning */}
           {[0, 1, 2, 3, 4].map((i) => {
-            const x = 50 + i * 44;
-            return (
-              <g key={i}>
-                <Spot><F ink={i % 2 ? 'paper' : 'coral'} d={`M${x} 52h44v30a22 18 0 0 1-44 0Z`} /></Spot>
-                <Ink><I d={`M${x} 52v30a22 18 0 0 0 44 0V52`} /></Ink>
-              </g>
-            );
+            const x = 112 + i * 40;
+            return <Part key={i} d={`M${x} 44h40l4 24a20 14 0 0 1-44 0Z`} ink={i % 2 ? 'paper' : 'coral'} />;
           })}
-          <Ink><I d="M50 52h220" /><I d="M70 100v118M250 100v118" /><I d="M60 190h200v30H60Z" /><I d="M70 190v-0" /></Ink>
-          <Spot><F ink="paper" d="M126 112h68v68h-68Z" /></Spot>
-          <Ink w={2}><I d="M126 112h68v68h-68Z" /><g strokeWidth="1.6"><Qr x={134} y={120} s={52} /></g></Ink>
-          <Spot><F ink="sky" d="M82 160h28v30H82Z" /><F ink="lime" d="M212 156h30v34h-30Z" /></Spot>
-          <Ink w={2}><I d="M82 160h28v30H82Z M212 156h30v34h-30Z" /><I d="M88 150q4-10 10 0M222 146q4-10 8 0" /></Ink>
-          <Ink w={2}><I d="M146 52v-18M146 34l22 4-22 8" /></Ink>
-          <Spot><F ink="butter" d="M146 34l22 4-22 8Z" /></Spot>
+          <Part d="M106 34h204l-4 12H110Z" ink="butter" />
+          {/* counter */}
+          <Part d="M112 168h204v52H112Z" ink="butter" sh="M112 200h204v20H112Z" shade={h.ink} />
+          <Ink w={2}><I d="M144 168v52M178 168v52M212 168v52M246 168v52M280 168v52" strokeWidth="1.6" /></Ink>
+          <Part d="M106 160h216v12H106Z" ink="paper" />
+          {/* QR card on a stand */}
+          <Part d="M196 118h60v64h-60Z" ink="paper" sh="M246 118h10v64h-10Z" shade={h.ink} />
+          <Ink w={2}><g strokeWidth="1.6"><Qr x={204} y={126} s={44} /></g></Ink>
+          <Part d="M216 182l8 0 6 -0 0 4h-20z" ink="s3" />
+          <Ink w={3}><I d="M226 182v6" /></Ink>
+          {/* customer, side view, phone raised */}
+          <Part d={limb([[60, 232], [62, 190], [60, 160]], 22, 20)} ink="navy" />
+          <Part d={limb([[40, 232], [44, 198], [52, 164]], 20, 18)} ink="navy" />
+          <Part d="M26 234h30a6 6 0 0 1 0 8H22c-4 0-4-8 4-8Z" ink="coral" /><Part d="M48 234h30a6 6 0 0 1 0 8H44c-4 0-4-8 4-8Z" ink="coral" />
+          <Part d={limb([[56, 160], [58, 110]], 40, 34)} ink="lime" sh="M66 112h8v48h-8z" shade={h.ink} />
+          <Part d="M44 86c-8-18 6-34 24-32 16 2 24 18 16 34-6 12-34 12-40-2Z" ink="s2" sh="M76 62c10 12 8 30-6 36z" shade={h.ink} />
+          <Part d="M44 80C40 56 62 48 76 54C86 60 88 74 86 78C76 66 56 66 44 80Z" ink="s4" />
+          <Ink w={2}><circle cx="74" cy="82" r="2.4" fill="currentColor" stroke="none" /><I d="M70 94q6 4 12 0" /></Ink>
+          <Part d={limb([[70, 124], [104, 130], [128, 112]], 18, 14)} ink="lime" />
+          <g transform="translate(140 108) rotate(-18)"><Part d="M-10 -22h20a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4h-20a4 4 0 0 1-4-4v-36a4 4 0 0 1 4-4Z" ink="paper" /><Ink w={1.8}><circle cx="0" cy="-6" r="4" /><I d="M-7 8h14" /></Ink></g>
+          <Part d="M128 118c-4-8 2-14 8-10l4 4c4 4-2 12-8 10z" ink="s2" w={2} />
+          <path d="M150 106L194 128M150 98L194 120M150 114L194 138" fill="none" stroke="rgb(var(--accent))" strokeWidth="2" strokeLinecap="round" strokeDasharray="1 6" />
         </>
       )}
     </Art>
   );
 }
 
+// A hand holding a phone while a finger taps the third link.
 export function PhoneInHand({ className, title }) {
-  const body = 'M104 22h112a14 14 0 0 1 14 14v172H90V36a14 14 0 0 1 14-14Z';
+  const body = 'M110 20h100a16 16 0 0 1 16 16v178a16 16 0 0 1-16 16H110a16 16 0 0 1-16-16V36a16 16 0 0 1 16-16Z';
   return (
-    <Art viewBox="0 0 320 240" className={className} title={title}>
+    <Art viewBox="0 0 320 248" className={className} title={title}>
       {(h) => (
         <>
-          <Spot>
-            <F ink="paper" d={body} />
-            <F ink="lime" d="M106 108h108v22H106Z" /><F ink="pink" d="M106 138h108v22H106Z" /><F ink="sky" d="M106 168h108v22H106Z" />
-          </Spot>
-          <circle cx="160" cy="66" r="22" fill={h.coral} />
-          <Ink w={2.4}>
-            <I d={body} />
-            <circle cx="160" cy="66" r="16" /><I d="M136 94h48" />
-            <I d="M106 108h108v22H106Z" /><I d="M106 138h108v22H106Z" /><I d="M106 168h108v22H106Z" />
-            <circle cx="120" cy="119" r="4" /><circle cx="120" cy="149" r="4" /><circle cx="120" cy="179" r="4" />
-            <I d="M134 119h50M134 149h38M134 179h58" strokeWidth="2" />
-          </Ink>
-          {/* thumb and fingers wrapping the phone */}
-          <Spot>
-            <F ink="s2" d="M70 240c-4-34 0-60 16-72 8-6 16 0 14 10l-2 22c0 20 4 26 10 40Z" />
-            <F ink="s2" d="M214 232c0-24 6-40 20-46 8-4 14 2 10 10l-6 16c-4 12-2 20 2 20Z" />
-          </Spot>
-          <Ink><I d="M70 240c-4-34 0-60 16-72 8-6 16 0 14 10l-2 22c0 20 4 26 10 40" /><I d="M214 232c0-24 6-40 20-46 8-4 14 2 10 10l-6 16c-4 12-2 20 2 20" /></Ink>
-          <Ink w={2.2}><I d="M246 60l14-10M254 82l22-2M236 40l4-16" /></Ink>
-          <Spot><F ink="butter" d="M274 112l4 8 8 4-8 4-4 8-4-8-8-4 8-4Z" /></Spot>
+          <g transform="rotate(-6 160 130)">
+            <Part d={body} ink="paper" sh="M200 20h10a16 16 0 0 1 16 16v178a16 16 0 0 1-16 16h-10z" shade={h.ink} />
+            <Part d="M104 28h112v8h-112Z" ink="paper" line={false} />
+            <Part d="M142 40h36a6 6 0 0 1 6 6v0h-48v0a6 6 0 0 1 6-6Z" ink="paper" line={false} />
+            <circle cx="160" cy="66" r="22" fill={h.coral} />
+            <Ink w={2.4}><circle cx="160" cy="66" r="16" /><I d="M138 94h44" /></Ink>
+            <Part d="M106 108h108v24H106Z" ink="lime" /><Part d="M106 140h108v24H106Z" ink="pink" /><Part d="M106 172h108v24H106Z" ink="sky" />
+            <Ink w={2}><circle cx="120" cy="120" r="4.5" /><circle cx="120" cy="152" r="4.5" /><circle cx="120" cy="184" r="4.5" /><I d="M134 120h50M134 152h38M134 184h58" /></Ink>
+          </g>
+          {/* gripping hand from below right: palm, four fingertips on the right edge, thumb across the left */}
+          <Part d="M196 240c-8-30-4-52 14-62l22-12c8-2 12 6 8 14l-10 24c-2 12 0 22 4 36Z" ink="s2" sh="M222 200c-2 12 0 26 6 40h-20c8-12 12-26 14-40z" shade={h.ink} />
+          {[[[222, 176], [238, 172]], [[220, 190], [238, 186]], [[218, 204], [236, 200]], [[214, 218], [230, 214]]].map((pts, i) => <Part key={i} d={limb(pts, 13, 11)} ink="s2" w={2} />)}
+          <Part d={limb([[180, 236], [150, 214], [118, 184]], 20, 14)} ink="s2" w={2} sh="M170 232l-8 6-14-18 10-4z" shade={h.ink} />
+          {/* tapping finger from the left */}
+          <Part d={limb([[10, 236], [40, 196], [80, 170], [108, 166]], 24, 13)} ink="s3" w={2} />
+          <Ink w={2.4}><I d="M94 160q8-6 14 0" /><circle cx="108" cy="168" r="11" /><circle cx="108" cy="168" r="19" opacity="0.6" /></Ink>
+          <Spot><F ink="butter" d="M270 70l4 8 8 4-8 4-4 8-4-8-8-4 8-4Z" /></Spot>
+          <Ink w={2.2}><I d="M256 40l10 10M284 46l-4 14M244 66l-14 4" /></Ink>
         </>
       )}
     </Art>
