@@ -51,12 +51,18 @@ const nextConfig = {
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
         ],
       },
+      // Only the share card is public and identical for everyone, so only it may sit in a shared cache.
       {
-        source: '/api/(.*)',
+        source: '/api/card/(.*)',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=0, s-maxage=60, stale-while-revalidate=300' },
         ],
       },
+      // Session, CSRF, health, metrics and click beacons are per-visitor or internal: never shared-cacheable.
+      ...['/api/auth/(.*)', '/api/health', '/api/cache-metrics', '/api/click'].map((source) => ({
+        source,
+        headers: [{ key: 'Cache-Control', value: 'private, no-store' }],
+      })),
     ];
   },
 
