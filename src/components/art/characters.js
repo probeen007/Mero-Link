@@ -10,7 +10,7 @@ const WHO = {
   coach: 'A coach striding with a phone and a whistle',
   photographer: 'A photographer raising a camera',
 };
-const ALIAS = { aarya: 'illustrator', rohanbeats: 'producer', rohan: 'producer', 'mira.clay': 'ceramicist', mira: 'ceramicist', kabir: 'developer' };
+const ALIAS = { aarya: 'illustrator', rohanbeats: 'producer', rohan: 'producer', 'mira.clay': 'ceramicist', miraclay: 'ceramicist', mira: 'ceramicist', kabir: 'developer' };
 export const CAST = Object.keys(WHO);
 
 // Head: egg shape with a wide crown and a narrower jaw (jaw = half chin width).

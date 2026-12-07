@@ -15,7 +15,7 @@ import { Badge, Button, Card, Field, Switch } from '@/components/ui';
 import { THEMES } from '@/libs/themes';
 
 const TICK = 600;
-const HANDLE = 'mira.clay';
+const HANDLE = 'miraclay';
 const LINKS = [
   { key: 't1', title: 'Shop the mugs', url: 'https://example.com/shop', featured: true },
   { key: 't2', title: 'Pottery class', subtitle: '6 seats per class', url: 'https://example.com/class' },
@@ -24,7 +24,7 @@ const LINKS = [
 const THEME_PICKS = ['paper', 'sticker', 'botanical'];
 
 export const CHAPTERS = [
-  { id: 'claim', title: 'Claim your name', len: 14, captions: ['Type the name you want. merolink.me/mira.clay is free.', 'Claim it and your page exists.'] },
+  { id: 'claim', title: 'Claim your name', len: 14, captions: ['Type the name you want. merolink.me/miraclay is free.', 'Claim it and your page exists.'] },
   { id: 'links', title: 'Add your links', len: 14, captions: ['Add a link: a title and where it goes.', 'Your page updates as you type. Nothing to publish.'] },
   { id: 'theme', title: 'Pick a theme', len: 14, captions: ['Try a look. Your links stay exactly where they are.', 'Settle on the one that feels like you.'] },
   { id: 'share', title: 'Share and see who taps', len: 16, captions: ['Copy your link into your bio, or print the QR code.', 'See views and taps for each link. These numbers are an example.'] },
@@ -49,7 +49,7 @@ function Pane({ ch, tick }) {
     const done = typed.length === HANDLE.length;
     return (
       <div className="grid gap-4">
-        <Field label="Your address" hint="Letters, numbers, dots and dashes.">
+        <Field label="Your address" hint="Letters, numbers, dashes and underscores.">
           <Fake><span className="text-muted">merolink.me/</span>{typed}<span className={clsx('ml-px h-5 w-px bg-ink', tick % 2 ? 'opacity-100' : 'opacity-0')} /></Fake>
         </Field>
         <div className="flex items-center gap-3">

@@ -20,7 +20,7 @@ export const metadata = pageMeta({
 function carry({ theme, name }) {
   const q = new URLSearchParams();
   const t = typeof theme === 'string' && Object.hasOwn(THEMES, theme) ? theme : null;
-  const n = typeof name === 'string' && /^[a-z0-9._-]{1,30}$/i.test(name) ? name.toLowerCase() : null;
+  const n = typeof name === 'string' && /^[a-z0-9_-]{3,30}$/i.test(name) ? name.toLowerCase() : null;
   if (t) q.set('theme', t);
   if (n) q.set('name', n);
   return { theme: t, name: n, to: q.size ? `/account?${q}` : '/account' };

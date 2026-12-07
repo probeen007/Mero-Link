@@ -10,7 +10,7 @@ import { THEMES } from '@/libs/themes';
 import { demoFor } from '@/libs/demo';
 import { markThemePicked } from './storage';
 
-const NAME_OK = /^[a-z0-9._-]{3,30}$/;
+const NAME_OK = /^[a-z0-9_-]{3,30}$/;
 
 function Sign({ value, className = '' }) {
   return (

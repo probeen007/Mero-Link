@@ -5,7 +5,7 @@ import { signIn, useSession } from 'next-auth/react';
 import clsx from 'clsx';
 import { PiArrowRightBold } from 'react-icons/pi';
 
-const SAMPLES = ['aarya', 'rohanbeats', 'mira.clay', 'kathmandueats', 'yourname'];
+const SAMPLES = ['aarya', 'rohanbeats', 'miraclay', 'kathmandueats', 'yourname'];
 
 export default function HeroForm({ className, dark = false }) {
   const router = useRouter();
