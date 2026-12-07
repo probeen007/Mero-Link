@@ -1,10 +1,14 @@
 'use client';
+import { useMemo, useState } from 'react';
 import clsx from 'clsx';
 import { PiCheckBold, PiArrowCounterClockwiseBold, PiSparkleFill, PiListBold, PiSquaresFourBold, PiRowsBold } from 'react-icons/pi';
 import { THEMES, THEME_KEYS, BUTTON_STYLES, RADII, GRADIENTS, getBgMode, normalizeThemeKey } from '@/libs/themes';
 import { FONT_CHOICES } from '@/libs/fontChoices';
 import ThemeThumb from '@/components/profile/ThemeThumb';
 import { Button, Field, Segmented } from '@/components/ui';
+import { GROUPS, COUNTS, groupsOf, forLine } from '@/app/(website)/themes/groups';
+import { Character } from '@/components/art';
+import { markThemePicked } from './storage';
 import { useEditor } from './EditorProvider';
 
 const ACCENTS = ['#111014', '#FF4D2E', '#FF4FA3', '#7C3AED', '#2563EB', '#00A3A3', '#16A34A', '#D4F55A', '#FFD23F', '#FFFFFF'];
@@ -52,41 +56,64 @@ export default function AppearanceEditor({ welcome }) {
     update({ themeOverrides: rest });
   };
 
-  const pickTheme = (key) => update({ theme: key, themeOverrides: {}, bgMode: 'theme' });
+  const [group, setGroup] = useState('all');
+  const shown = useMemo(() => (group === 'all' ? THEME_KEYS : THEME_KEYS.filter((k) => groupsOf(k).includes(group))), [group]);
+  const chips = [{ id: 'all', label: 'All themes' }, ...GROUPS];
+
+  const pickTheme = (key) => {
+    markThemePicked(uri);
+    update({ theme: key, themeOverrides: {}, bgMode: 'theme' });
+  };
 
   return (
     <div className="grid gap-10">
       {welcome && (
-        <div className="flex items-start gap-3 rounded-card bg-lime p-5 text-on-sticker">
-          <PiSparkleFill className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+        <div className="print flex items-center gap-4 rounded-panel border-2 border-ink bg-lime p-4 text-on-sticker shadow-sticker">
+          <Character who="illustrator" className="h-24 w-20 shrink-0 text-ink max-sm:hidden" />
           <div>
-            <p className="font-display text-lg font-bold">Your link is live. Now pick a look.</p>
-            <p className="text-sm">Choose a theme below, then head to Links to add what you want to share.</p>
+            <p className="font-display text-xl font-extrabold">Your link is live. Now pick a look.</p>
+            <p className="mt-1 text-sm">Choose a theme below, then add the things you want to share on the Links tab.</p>
           </div>
         </div>
       )}
 
       <section aria-labelledby="themes-h">
         <h1 id="themes-h" className="font-display text-3xl font-extrabold tracking-tight">Appearance</h1>
-        <p className="mt-1 text-sm text-muted">Every theme below is your own page. Hover to see it move.</p>
+        <p className="mt-1 text-sm text-muted">Pick the look that fits what you do. Each one is your own page, shown live.</p>
 
-        <div className="mt-6 grid grid-cols-[repeat(auto-fill,140px)] justify-between gap-x-3 gap-y-5 max-sm:justify-center">
-          {THEME_KEYS.map((key) => {
+        <div className="sticky top-16 z-10 -mx-4 mt-4 border-b border-line bg-bg/95 px-4 py-2.5 sm:-mx-6 sm:px-6">
+          <ul className="flex gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Filter themes by use">
+            {chips.map((c) => (
+              <li key={c.id} className="shrink-0">
+                <button type="button" aria-pressed={group === c.id} onClick={() => setGroup(c.id)}
+                  className={clsx('h-11 rounded-full border px-4 text-sm font-semibold transition-colors', group === c.id ? 'border-ink bg-ink text-bg' : 'border-line bg-surface hover:border-ink')}>
+                  {c.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className="mt-4 text-sm text-muted" role="status">{shown.length} {shown.length === 1 ? 'theme' : 'themes'}{group === 'all' ? '' : `, ${COUNTS[group]} for ${GROUPS.find((g) => g.id === group).label.toLowerCase()}`}</p>
+
+        <ul className="mt-4 grid grid-cols-[repeat(auto-fill,156px)] justify-between gap-x-3 gap-y-6 max-sm:justify-center">
+          {shown.map((key) => {
             const active = key === current;
             return (
-              <button key={key} type="button" onClick={() => pickTheme(key)} aria-pressed={active}
-                className={clsx('group text-left', active && 'is-active')}>
-                <div className={clsx('overflow-hidden rounded-[20px] border-2 transition',
-                  active ? 'border-ink shadow-sticker' : 'border-transparent group-hover:-translate-y-1 group-hover:border-line')}>
-                  <ThemeThumb page={{ ...previewPage, theme: key, themeOverrides: {}, bgMode: 'theme' }} user={previewUser} uri={uri} scale={0.36} />
-                </div>
-                <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold">
-                  {THEMES[key].name} {active && <PiCheckBold className="text-accent-text" aria-label="Selected" />}
-                </p>
-              </button>
+              <li key={key} style={{ contentVisibility: 'auto', containIntrinsicSize: '156px 340px' }}>
+                <button type="button" onClick={() => pickTheme(key)} aria-pressed={active} className="group w-[156px] text-left">
+                  <div className={clsx('overflow-hidden rounded-[20px] border-2 transition',
+                    active ? 'border-ink shadow-sticker' : 'border-transparent group-hover:-translate-y-1 group-hover:border-line')}>
+                    <ThemeThumb page={{ ...previewPage, theme: key, themeOverrides: {}, bgMode: 'theme' }} user={previewUser} uri={uri} scale={0.4} />
+                  </div>
+                  <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold">
+                    {THEMES[key].name} {active && <PiCheckBold className="text-accent-text" aria-label="Selected" />}
+                  </p>
+                  <p className="text-xs text-muted">For {forLine(key)}</p>
+                </button>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </section>
 
       <section aria-labelledby="custom-h" className="rounded-card border border-line bg-surface p-5 sm:p-6">

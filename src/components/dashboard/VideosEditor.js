@@ -52,10 +52,10 @@ export default function VideosEditor() {
       </div>
 
       <form onSubmit={add} className="mt-5">
-        <Field htmlFor="video-url" error={error}>
+        <Field label="Video or song link" htmlFor="video-url" error={error}>
           <div className="flex gap-2">
             <input id="video-url" className="field" value={url} onChange={(e) => { setUrl(e.target.value); setError(''); }}
-              placeholder="Paste a YouTube, Vimeo, Spotify or TikTok link" inputMode="url" aria-label="Media link" />
+              placeholder="YouTube, Vimeo, Spotify or TikTok" inputMode="url" />
             <Button type="submit" variant="ink" disabled={!url || adding} className="shrink-0"><PiPlusBold aria-hidden /> Add</Button>
           </div>
         </Field>

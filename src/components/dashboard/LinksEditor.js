@@ -4,11 +4,15 @@ import clsx from 'clsx';
 import { ReactSortable } from 'react-sortablejs';
 import {
   PiPlusBold, PiTextHBold, PiDotsSixVerticalBold, PiStarBold, PiStarFill, PiTrashBold,
-  PiImageBold, PiCursorClickBold, PiLinkSimpleBold, PiCaretDownBold, PiArrowUpBold, PiArrowDownBold,
+  PiImageBold, PiCursorClickBold, PiCaretDownBold, PiArrowUpBold, PiArrowDownBold,
 } from 'react-icons/pi';
-import { Button, Switch, EmptyState } from '@/components/ui';
+import { Button, Field, Switch } from '@/components/ui';
+import { EmptyBox } from '@/components/art';
 import { useEditor } from './EditorProvider';
+import Checklist from './Checklist';
+import Empty from './Empty';
 import SocialsEditor from './SocialsEditor';
+import TourButton from './Tour';
 import VideosEditor from './VideosEditor';
 
 const newKey = () => `l-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
@@ -36,6 +40,7 @@ function MoveButtons({ onMove, first, last, label }) {
 function LinkCard({ link, onChange, onRemove, onMove, first, last, clicks, autoFocus }) {
   const [open, setOpen] = useState(!!(link.icon || link.subtitle));
   const urlInvalid = link.url && !/^https?:\/\/\S+\.\S/.test(link.url);
+  const iconInvalid = link.icon && !/^https?:\/\/\S+\.\S/.test(link.icon);
 
   return (
     <div className={clsx('group flex gap-2 rounded-card border bg-surface p-3 pr-4 transition-shadow hover:shadow-lift sm:gap-3', link.hidden ? 'border-dashed border-line opacity-70' : 'border-line')}>
@@ -61,12 +66,16 @@ function LinkCard({ link, onChange, onRemove, onMove, first, last, clicks, autoF
           inputMode="url"
           className={clsx('w-full rounded-md bg-transparent px-1 py-1 text-sm outline-none placeholder:text-muted/70 focus:bg-surface-2', urlInvalid ? 'text-red-600 dark:text-red-400' : 'text-muted')}
         />
-        {urlInvalid && <p className="px-1 text-xs text-red-600 dark:text-red-400">Start with https:// so visitors can open it.</p>}
+        {urlInvalid && <p className="px-1 text-xs text-red-600 dark:text-red-400" role="alert">Start with https:// so visitors can open it.</p>}
 
         {open && (
           <div className="mt-2 grid gap-2 border-t border-line pt-3 sm:grid-cols-2">
-            <input className="field !py-2 text-sm" value={link.subtitle || ''} onChange={(e) => onChange({ subtitle: e.target.value })} placeholder="Subtitle (optional)" aria-label="Subtitle" />
-            <input className="field !py-2 text-sm" value={link.icon || ''} onChange={(e) => onChange({ icon: e.target.value.trim() })} placeholder="Thumbnail image URL" aria-label="Thumbnail image URL" inputMode="url" />
+            <Field label="Subtitle" htmlFor={`sub-${link.key}`} hint="One line under the title.">
+              <input id={`sub-${link.key}`} className="field !py-2 text-sm" value={link.subtitle || ''} onChange={(e) => onChange({ subtitle: e.target.value })} placeholder="Optional" />
+            </Field>
+            <Field label="Thumbnail image" htmlFor={`ico-${link.key}`} hint="A direct image link." error={iconInvalid ? 'Start with https://' : undefined}>
+              <input id={`ico-${link.key}`} className="field !py-2 text-sm" value={link.icon || ''} onChange={(e) => onChange({ icon: e.target.value.trim() })} placeholder="https://" inputMode="url" aria-invalid={iconInvalid || undefined} />
+            </Field>
           </div>
         )}
 
@@ -140,13 +149,15 @@ export default function LinksEditor() {
 
   return (
     <div className="grid gap-10">
+      <Checklist />
       <section aria-labelledby="links-h">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 id="links-h" className="font-display text-3xl font-extrabold tracking-tight">Links</h1>
-            <p className="mt-1 text-sm text-muted">Drag to reorder. Changes save automatically.</p>
+            <h1 id="links-h" className="font-display text-3xl font-extrabold tracking-tight">Your links</h1>
+            <p className="mt-1 text-sm text-muted">Everything you want people to find. Drag to reorder, changes save on their own.</p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <TourButton variant="ghost" className="lg:hidden" />
             <Button variant="secondary" onClick={() => add('header')}><PiTextHBold aria-hidden /> Section</Button>
             <Button onClick={() => add('link')}><PiPlusBold aria-hidden /> Add link</Button>
           </div>
@@ -154,9 +165,10 @@ export default function LinksEditor() {
 
         <div className="mt-6">
           {links.length === 0 ? (
-            <EmptyState icon={PiLinkSimpleBold} title="Add your first link" action={<Button onClick={() => add('link')}><PiPlusBold aria-hidden /> Add link</Button>}>
-              Your shop, latest video, portfolio, booking page. Anything with a URL.
-            </EmptyState>
+            <Empty art={<EmptyBox className="w-full" />} title="Nothing in the box yet"
+              action={<Button onClick={() => add('link')}><PiPlusBold aria-hidden /> Add your first link</Button>}>
+              Your shop, latest video, portfolio or booking page. Anything with a web address.
+            </Empty>
           ) : (
             <ReactSortable list={links} setList={(next) => {
               // Sortable calls setList on mount with an identical order; only save real moves.

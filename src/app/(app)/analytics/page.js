@@ -1,12 +1,14 @@
 import { getServerSession } from 'next-auth';
 import { redirect } from 'next/navigation';
-import { PiChartLineUpBold } from 'react-icons/pi';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import dbConnect from '@/libs/mongoClient';
 import { Event } from '@/models/Event';
 import { Page } from '@/models/Page';
 import { SOCIALS } from '@/libs/socials';
-import { Card, EmptyState } from '@/components/ui';
+import { Button, Card } from '@/components/ui';
+import { ChartOnPaper } from '@/components/art';
+import CopyLinkButton from '@/components/dashboard/CopyLink';
+import Empty from '@/components/dashboard/Empty';
 import AnalyticsChart from '@/components/dashboard/AnalyticsChart';
 
 export const metadata = { title: 'Analytics' };
@@ -16,7 +18,7 @@ const fmt = new Intl.NumberFormat('en');
 
 function Stat({ label, value, sub, tone }) {
   return (
-    <div className={`rounded-card p-5 ${tone || 'border border-line bg-surface'}`}>
+    <div className={`min-w-0 rounded-panel p-4 sm:p-5 ${tone || 'border border-line bg-surface'}`}>
       <p className="text-sm font-medium opacity-75">{label}</p>
       <p className="mt-2 font-mono text-3xl font-semibold tracking-tight">{value}</p>
       {sub && <p className="mt-1 text-xs opacity-70">{sub}</p>}
@@ -84,8 +86,8 @@ export default async function AnalyticsPage() {
   return (
     <div className="grid gap-8">
       <div>
-        <h1 className="font-display text-3xl font-extrabold tracking-tight">Analytics</h1>
-        <p className="mt-1 text-sm text-muted">Last {DAYS} days, updated live.</p>
+        <h1 className="font-display text-3xl font-extrabold tracking-tight">Who is finding you</h1>
+        <p className="mt-1 text-sm text-muted">The last {DAYS} days, updated live.</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -104,14 +106,19 @@ export default async function AnalyticsPage() {
         {views30 + clicks30 > 0 ? (
           <AnalyticsChart data={series} />
         ) : (
-          <EmptyState icon={PiChartLineUpBold} title="No visits yet">Share your link and the first views will show up here.</EmptyState>
+          <Empty art={<ChartOnPaper className="w-full" />} title="No visits yet" action={<CopyLinkButton />}>
+            Put your link in your bio. The first views and clicks show up here as they happen.
+          </Empty>
         )}
       </Card>
 
       <Card className="p-4 sm:p-6">
         <h2 className="font-display text-lg font-bold">Top links</h2>
         {linkRows.length === 0 ? (
-          <p className="mt-3 text-sm text-muted">Add links to see which ones people tap.</p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <p className="text-sm text-muted">Add links and you will see which ones people tap.</p>
+            <Button href="/account" size="sm" variant="secondary">Add links</Button>
+          </div>
         ) : (
           <ol className="mt-4 grid gap-4">
             {linkRows.map((r) => (
@@ -129,7 +136,7 @@ export default async function AnalyticsPage() {
 
       {socialRows.length > 0 && (
         <Card className="p-4 sm:p-6">
-          <h2 className="font-display text-lg font-bold">Social icons</h2>
+          <h2 className="font-display text-lg font-bold">Social icons tapped</h2>
           <ul className="mt-4 flex flex-wrap gap-2">
             {socialRows.map(({ key, label, icon: Icon, n }) => (
               <li key={key} className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-sm">
