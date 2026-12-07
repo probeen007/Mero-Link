@@ -80,7 +80,7 @@ export default function HeroPreview({ children, scene }) {
         <div className="relative flex justify-center">
           <p className="sr-only" aria-live="polite">Preview of merolink.me/{who.handle || 'yourname'} in the {THEMES[theme].name} theme.</p>
           <motion.div key={`${useKey}-${theme}`} initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
-            className="ml-initials w-[min(72%,17.5rem)]" style={{ '--ini': JSON.stringify(who.initials) }} aria-hidden>
+            className="ml-initials w-[17.5rem] max-w-full" style={{ '--ini': JSON.stringify(who.initials) }} aria-hidden>
             <PhoneFrame>
               <ProfileView page={page} user={{ image: '' }} uri={who.handle || 'yourname'} preview still />
             </PhoneFrame>

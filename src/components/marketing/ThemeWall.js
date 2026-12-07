@@ -29,7 +29,7 @@ export default function ThemeWall() {
           </button>
         ))}
       </div>
-      <ul key={tab.label} className="no-scrollbar -mx-4 flex snap-x gap-5 overflow-x-auto px-4 pb-6 pt-4 lg:mx-0 lg:px-0">
+      <ul key={tab.label} className="no-scrollbar -mx-4 flex scroll-px-4 snap-x gap-5 overflow-x-auto px-4 pb-6 pt-4 lg:mx-0 lg:px-0">
         {tab.keys.map((key, n) => (
           <li key={key} className={clsx('shrink-0 snap-start', n % 2 ? 'lg:mt-8' : '')}>
             <Link href={`/themes#${key}`} className="group block">

@@ -26,11 +26,11 @@ const Chip = ({ s, className, style }) => (
 export default function Identity() {
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:hidden">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:hidden">
         <div className="col-span-full mx-auto w-40"><Character who="coach" /></div>
         {SPOKES.map((s) => <Chip key={s.label} s={s} className="justify-start" />)}
       </div>
-      <DrawOn className="relative mx-auto hidden h-[30rem] max-w-4xl md:block">
+      <DrawOn className="relative mx-auto hidden h-[30rem] max-w-4xl lg:block">
         <svg aria-hidden viewBox="0 0 896 480" preserveAspectRatio="none" className="absolute inset-0 h-full w-full text-ink">
           <Ink w={1.6}>
             {SPOKES.map((s) => <I key={s.label} d={`M448 250 L${Math.round(s.x * 8.96)} ${Math.round(s.y * 4.8)}`} />)}
