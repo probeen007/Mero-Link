@@ -80,17 +80,45 @@ export async function qrSvg(text, px, ink = COLORS.ink) {
 
 // Fetch an avatar for satori, which reads png/jpeg/gif only. Other formats go through sharp when it is installed.
 // Returns a data URI, or null so the caller can fall back to the initial / mark.
+// The URL is user-chosen, so this is SSRF-hardened: https on the default port only, every resolved address
+// must be public (checked after DNS, and the socket is pinned to that address so a rebind cannot swap it),
+// redirects are followed manually and re-validated (max 3), 3 s overall timeout, 2 MB body cap.
 export async function loadAvatar(url) {
-  if (!/^https?:\/\//.test(url || '')) return null;
   try {
-    const ac = new AbortController();
-    const t = setTimeout(() => ac.abort(), 3500);
-    const r = await fetch(url, { signal: ac.signal });
-    clearTimeout(t);
-    if (!r.ok) return null;
-    const ct = (r.headers.get('content-type') || '').split(';')[0];
-    const buf = Buffer.from(await r.arrayBuffer());
-    if (buf.length > 4e6) return null;
+    const { lookup } = await import('node:dns/promises');
+    const { isIP } = await import('node:net');
+    const https = await import('node:https');
+    const signal = AbortSignal.timeout(3000);
+    let u = new URL(url || '');
+    let res = null;
+    for (let hop = 0; hop < 4 && !res; hop++) {
+      if (u.protocol !== 'https:' || u.port || u.username || u.password) return null;
+      const host = u.hostname.replace(/^\[|\]$/g, '');
+      const addrs = isIP(host) ? [{ address: host, family: isIP(host) }] : await lookup(host, { all: true });
+      if (!addrs.length || !addrs.every((a) => isPublicIp(a.address))) return null;
+      const { address, family } = addrs[0];
+      const r = await new Promise((resolve, reject) => {
+        const req = https.get(u, { signal, lookup: (h, o, cb) => (o?.all ? cb(null, [{ address, family }]) : cb(null, address, family)) }, resolve);
+        req.on('error', reject);
+      });
+      if (r.statusCode >= 300 && r.statusCode < 400 && r.headers.location) {
+        r.resume();
+        u = new URL(r.headers.location, u);
+        continue;
+      }
+      res = r;
+    }
+    if (!res || res.statusCode !== 200) return null;
+    if (Number(res.headers['content-length']) > MAX_AVATAR) { res.destroy(); return null; }
+    const chunks = [];
+    let size = 0;
+    for await (const c of res) {
+      size += c.length;
+      if (size > MAX_AVATAR) { res.destroy(); return null; }
+      chunks.push(c);
+    }
+    const buf = Buffer.concat(chunks);
+    const ct = String(res.headers['content-type'] || '').split(';')[0];
     if (/^image\/(png|jpe?g|gif)$/.test(ct)) return `data:${ct};base64,${buf.toString('base64')}`;
     try {
       const sharp = (await import('sharp')).default;
@@ -102,4 +130,22 @@ export async function loadAvatar(url) {
   } catch {
     return null;
   }
+}
+
+const MAX_AVATAR = 2e6;
+
+// True only for globally routable unicast addresses. Blocks loopback, private, link-local (incl. the
+// 169.254.169.254 metadata address), CGNAT, multicast, reserved and IPv6 equivalents (also ::ffff: mapped).
+function isPublicIp(ip) {
+  const v4 = (a, b, c) =>
+    !(a === 0 || a === 10 || a === 127 || a >= 224 || (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 192 && b === 0 && c <= 2) ||
+      (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) || (a === 203 && b === 0 && c === 113));
+  const m4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(ip);
+  if (m4) return v4(+m4[1], +m4[2], +m4[3]);
+  let h;
+  try { h = new URL(`http://[${ip}]`).hostname.slice(1, -1); } catch { return false; } // canonical lower-case form
+  const mapped = /^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(h);
+  if (mapped) { const x = parseInt(mapped[1], 16); return v4(x >> 8, x & 255, parseInt(mapped[2], 16) >> 8); }
+  return /^[23]/.test(h) && !/^(2001:0?db8:|2002:|3fff:)/.test(h); // global unicast 2000::/3 minus docs and 6to4
 }
