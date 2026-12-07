@@ -25,7 +25,7 @@ function httpUrl(v) {
 function cleanButtons(input) {
   const out = {};
   for (const [key, raw] of Object.entries(input || {})) {
-    if (!SOCIAL_MAP[key]) continue;
+    if (!Object.hasOwn(SOCIAL_MAP, key)) continue;
     const value = key === 'email' ? (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str(raw, 254)) ? str(raw, 254) : '')
       : key === 'mobile' ? str(raw, 30).replace(/[^\d+\s()-]/g, '')
       : httpUrl(raw);
@@ -79,10 +79,10 @@ function cleanVideos(input) {
 function cleanOverrides(o = {}) {
   const out = {};
   if (HEX.test(o.accent || '')) out.accent = o.accent;
-  if (BUTTON_STYLES[o.button]) out.button = o.button;
-  if (o.radius in RADII) out.radius = o.radius;
-  if (FONT_CHOICES[o.font]) out.font = o.font;
-  if (GRADIENTS[o.gradient]) out.gradient = o.gradient;
+  if (Object.hasOwn(BUTTON_STYLES, o.button)) out.button = o.button;
+  if (Object.hasOwn(RADII, o.radius)) out.radius = o.radius;
+  if (Object.hasOwn(FONT_CHOICES, o.font)) out.font = o.font;
+  if (Object.hasOwn(GRADIENTS, o.gradient)) out.gradient = o.gradient;
   return out;
 }
 
@@ -91,7 +91,7 @@ const FIELDS = {
   displayName: (v) => str(v, 60),
   location: (v) => str(v, 60),
   bio: (v) => str(v, 300),
-  theme: (v) => (THEMES[v] ? v : undefined),
+  theme: (v) => (Object.hasOwn(THEMES, v) ? v : undefined),
   themeOverrides: cleanOverrides,
   bgMode: (v) => (BG_MODES.includes(v) ? v : undefined),
   bgColor: (v) => (HEX.test(v || '') ? v : undefined),

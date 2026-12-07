@@ -21,7 +21,7 @@ export default function ProfileView({ page, user, preview = false, still = false
   // the editor, or an old http:// avatar), so fall back to the default icon.
   // Our own demo photos live under /images/demo.
   const avatar = /^(https:\/\/[^\s/]+\.[^\s]+|\/images\/demo\/[a-z]+\.webp)$/.test(user?.image || '') ? user.image : '/icon-192x192.png';
-  const socials = Object.entries(page?.buttons || {}).filter(([k, v]) => SOCIAL_MAP[k] && v);
+  const socials = Object.entries(page?.buttons || {}).filter(([k, v]) => Object.hasOwn(SOCIAL_MAP, k) && v);
   const blocks = (page?.links || []).filter((l) => !l.hidden && (l.type === 'header' ? l.title : /^https?:\/\/\S+\.\S/.test(l.url || '')));
   const videos = (page?.videos || []).filter((v) => v?.url);
   const layout = ['grid', 'compact'].includes(page?.linkStyle) ? page.linkStyle : 'list';

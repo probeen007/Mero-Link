@@ -7,7 +7,7 @@ import { useEditor } from './EditorProvider';
 export default function SocialsEditor() {
   const { draft, update } = useEditor();
   const buttons = draft.buttons;
-  const active = Object.keys(buttons).filter((k) => SOCIAL_MAP[k]);
+  const active = Object.keys(buttons).filter((k) => Object.hasOwn(SOCIAL_MAP, k));
 
   const set = (next) => update({ buttons: next });
   const add = (key) => set({ ...buttons, [key]: '' });

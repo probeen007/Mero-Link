@@ -27,8 +27,8 @@ const LEGACY = {
 };
 
 export function normalizeThemeKey(key) {
-  if (THEMES[key]) return key;
-  return LEGACY[key] || DEFAULT_THEME;
+  if (Object.hasOwn(THEMES, key)) return key;
+  return (Object.hasOwn(LEGACY, key) && LEGACY[key]) || DEFAULT_THEME;
 }
 
 // ---- Builder options -------------------------------------------------------
@@ -88,7 +88,7 @@ export function resolveTheme(page) {
   const bgMode = getBgMode(page);
   if (bgMode === 'color' && HEX.test(page?.bgColor || '')) {
     bg = page.bgColor; fg = readableOn(bg); muted = soft(fg, 68); effect = 'none';
-  } else if (bgMode === 'gradient' && GRADIENTS[o.gradient]) {
+  } else if (bgMode === 'gradient' && Object.hasOwn(GRADIENTS, o.gradient)) {
     bg = GRADIENTS[o.gradient].css; fg = GRADIENTS[o.gradient].fg; muted = soft(fg, 72); effect = 'none';
   } else if (bgMode === 'image' && page?.bgImage) {
     bg = `linear-gradient(rgba(8,8,12,.45),rgba(8,8,12,.7)), url("${encodeURI(page.bgImage)}") center/cover`;
@@ -100,11 +100,11 @@ export function resolveTheme(page) {
     accent = o.accent; card = o.accent; cardFg = readableOn(o.accent);
   }
 
-  const button = BUTTON_STYLES[o.button] ? o.button : t.button;
-  const radius = o.radius in RADII ? RADII[o.radius] : t.radius;
-  const display = FONT_CHOICES[o.font] ? o.font : t.display;
+  const button = Object.hasOwn(BUTTON_STYLES, o.button) ? o.button : t.button;
+  const radius = Object.hasOwn(RADII, o.radius) ? RADII[o.radius] : t.radius;
+  const display = Object.hasOwn(FONT_CHOICES, o.font) ? o.font : t.display;
   // Pixel fonts are a headline treatment only; keep body copy readable.
-  const body = FONT_CHOICES[o.font] && o.font !== 'pixel' ? o.font : t.body;
+  const body = Object.hasOwn(FONT_CHOICES, o.font) && o.font !== 'pixel' ? o.font : t.body;
 
   return {
     key,
