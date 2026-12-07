@@ -122,7 +122,7 @@ export const THEMES = {
     display: 'outfit', body: 'nunito', button: 'fill', radius: 24, avatar: 'circle', align: 'center', effect: 'breathe', entrance: 'blur', dark: false,
   },
   nightmarket: {
-    name: 'Night Market', vibe: 'String lights and steam off the grill', for: ['food', 'cafe', 'restaurant', 'bakery'],
+    name: 'Night Market', vibe: 'String lights over a warm, dim street', for: ['food', 'cafe', 'restaurant', 'bakery'],
     bg: 'linear-gradient(180deg,#2A1218 0%,#3A1A1C 100%)', fg: '#FFF3E0', muted: 'rgba(255,243,224,.82)', card: '#FFF3E0', cardFg: '#2A1410', accent: '#FFB23E', line: '#FFB23E',
     display: 'bricolage', body: 'nunito', button: 'fill', radius: 18, avatar: 'squircle', align: 'center', effect: 'market', entrance: 'rise', dark: true,
   },

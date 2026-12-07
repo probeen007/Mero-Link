@@ -62,7 +62,7 @@ export function Backdrop({ effect }) {
     case 'pixels':
       return (
         <>
-          {[12, 34, 58].map((top, i) => (
+          {[3, 66, 80].map((top, i) => (
             <span key={top} className="fx-cloud-row" style={{ top: `${top}%`, '--d': `${48 + i * 14}s`, '--delay': `${-i * 17}s` }}>
               <Spr sheet="cloud" fw={112} fh={48} n={12} dur={2.4} z={2} className="fx-cloud" style={{ '--o': i === 1 ? 0.85 : 1 }} />
             </span>

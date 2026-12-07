@@ -191,7 +191,7 @@
   background: radial-gradient(circle, #FFE59A 0 1.1px, transparent 1.5px) 3px 5px / 15px 19px, #0A0714;
   clip-path: polygon(0 40%, 6% 40%, 6% 22%, 13% 22%, 13% 50%, 20% 50%, 20% 12%, 27% 12%, 27% 36%, 34% 36%, 34% 56%, 42% 56%, 42% 18%, 50% 18%, 50% 44%, 58% 44%, 58% 8%, 66% 8%, 66% 38%, 74% 38%, 74% 24%, 82% 24%, 82% 52%, 90% 52%, 90% 30%, 100% 30%, 100% 100%, 0 100%);
   animation: fx-twinkle 7s ease-in-out infinite alternate; }
-.fx-frond { position: absolute; width: 280px; height: 380px; border-radius: 0 100% 0 100%; opacity: .2; transform-origin: bottom center;
+.fx-frond { position: absolute; width: 280px; height: 380px; border-radius: 0 100% 0 100%; opacity: .13; transform-origin: bottom center;
   background: linear-gradient(135deg, #6FA050, #2F5A33); animation: fx-sway 11s ease-in-out infinite alternate; }
 .fx-frond-1 { left: -110px; bottom: -120px; transform: rotate(-12deg); }
 .fx-frond-2 { right: -130px; top: -150px; transform: rotate(168deg); animation-direction: alternate-reverse; }

@@ -57,7 +57,7 @@ export function MoreBackdrop({ effect }) {
             <Spr key={i} sheet="stars" fw={96} fh={96} n={8} dur={d} z={2} className="fx-qstar" style={{ left: `${l}%`, top: `${t}%`, animationDelay: `${-o}s` }} />
           ))}
           <span className="fx-pmoon" />
-          {[14, 46].map((top, i) => (
+          {[3, 64].map((top, i) => (
             <span key={top} className="fx-cloud-row" style={{ top: `${top}%`, '--d': `${70 + i * 20}s`, '--delay': `${-i * 30}s` }}>
               <Spr sheet="cloud" fw={112} fh={48} n={12} dur={2.4} z={2} className="fx-cloud fx-cloud-night" />
             </span>

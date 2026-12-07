@@ -28,7 +28,7 @@
 .fx-record { position: absolute; right: -190px; bottom: -190px; width: 520px; height: 520px; border-radius: 50%; animation: fm-spin 9s linear infinite;
   background: conic-gradient(from 0deg, rgb(255 255 255 / .0), rgb(255 255 255 / .12) 8%, rgb(255 255 255 / 0) 18%, rgb(255 255 255 / 0) 50%, rgb(255 255 255 / .12) 58%, rgb(255 255 255 / 0) 68%),
     repeating-radial-gradient(circle, #0C0A08 0 2px, #1B1713 2px 4px); box-shadow: 0 0 0 3px #0C0A08; }
-.fx-record i { position: absolute; inset: 36%; border-radius: 50%; background: var(--p-accent); box-shadow: inset 0 0 0 10px rgb(0 0 0 / .08); }
+.fx-record i { position: absolute; inset: 39%; border-radius: 50%; background: var(--p-accent); box-shadow: inset 0 0 0 10px rgb(0 0 0 / .08); }
 .fx-record i::after { content: ''; position: absolute; inset: 42%; border-radius: 50%; background: #16130F; }
 .fx-eq { position: absolute; left: 14px; bottom: 14px; height: 44px; display: flex; align-items: flex-end; gap: 4px; opacity: .5; }
 .fx-eq b { width: 5px; height: 100%; background: var(--p-accent); transform-origin: bottom; transform: scaleY(var(--h)); animation: fm-eq 1.1s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.23s); }
@@ -36,9 +36,7 @@
 
 /* ---- pixel quest ---- */
 .fx-qstar { opacity: .9; }
-.fx-pmoon { position: absolute; top: 9%; right: 12%; width: 48px; height: 48px; background: #FFF3B0; box-shadow: -12px 0 0 #161A44, 0 0 0 0 #FFF3B0;
-  clip-path: polygon(25% 0, 75% 0, 75% 12.5%, 100% 12.5%, 100% 87.5%, 75% 87.5%, 75% 100%, 25% 100%, 25% 87.5%, 0 87.5%, 0 12.5%, 25% 12.5%); }
-.fx-pmoon::after { content: ''; position: absolute; left: -14px; top: -6px; width: 44px; height: 54px; background: #161A44; }
+.fx-pmoon { position: absolute; top: 8%; right: 14%; width: 8px; height: 8px; box-shadow: 16px 0px 0 #FFF3B0, 24px 0px 0 #FFF3B0, 32px 0px 0 #FFF3B0, 8px 8px 0 #FFF3B0, 16px 8px 0 #FFF3B0, 0px 16px 0 #FFF3B0, 8px 16px 0 #FFF3B0, 0px 24px 0 #FFF3B0, 8px 24px 0 #FFF3B0, 8px 32px 0 #FFF3B0, 16px 32px 0 #FFF3B0, 16px 40px 0 #FFF3B0, 24px 40px 0 #FFF3B0, 32px 40px 0 #FFF3B0; }
 .fx-cloud-night { opacity: .22; }
 .fx-qground { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: repeating-linear-gradient(90deg, #1F6B49 0 16px, #195A3D 16px 32px); border-top: 6px solid #0A0C26; box-shadow: inset 0 6px 0 #3FA36B; }
 
@@ -100,7 +98,7 @@
 .fx-tick-br { right: 14px; bottom: 14px; border-width: 0 2px 2px 0; }
 
 /* ---- notebook ---- */
-.fx-ruled { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 31px, rgb(120 170 235 / .45) 31px 32px) 0 12px; }
+.fx-ruled { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 31px, rgb(120 170 235 / .32) 31px 32px) 0 12px; }
 .fx-margin { position: absolute; top: 0; bottom: 0; left: 34px; width: 2px; background: rgb(240 100 100 / .5); }
 .fx-doodle { position: absolute; border: 2.5px solid #1E2A5A; opacity: .28; animation: fm-bob 6s ease-in-out infinite alternate; }
 .fx-doodle-star { right: 26px; top: 20%; width: 28px; height: 28px; background: #FFE45C; border: 0; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); opacity: .8; }
