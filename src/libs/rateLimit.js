@@ -23,17 +23,12 @@ export function rateLimit(limit = 100, windowMs = 15 * 60 * 1000) {
   };
 }
 
+// Trust only headers the platform sets itself. On Vercel the edge overwrites x-real-ip with the
+// connecting client's address; a client-sent value never reaches us. Self-hosting: your reverse
+// proxy MUST set x-real-ip (nginx: proxy_set_header X-Real-IP $remote_addr), otherwise every
+// request shares the 'unknown' bucket. A raw client-controlled forwarding header is deliberately not read.
 function getClientIP(request) {
-  // Get IP from various headers
-  const forwarded = request.headers.get('x-forwarded-for');
-  const realIP = request.headers.get('x-real-ip');
-  const cfConnectingIP = request.headers.get('cf-connecting-ip');
-  
-  if (forwarded) {
-    return forwarded.split(',')[0].trim();
-  }
-  
-  return realIP || cfConnectingIP || 'unknown';
+  return request.headers.get('x-real-ip') || request.headers.get('cf-connecting-ip') || 'unknown';
 }
 
 // Clean up old entries periodically
