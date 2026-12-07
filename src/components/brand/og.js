@@ -28,14 +28,6 @@ export function BrandMark({ height, ink = COLORS.ink, coral = COLORS.coral, cut 
   );
 }
 
-export function lockupSize(height, cut = 'full') {
-  const c = CUTS[cut];
-  const [, , vw, vh] = c.vb;
-  const s = (vh * LOCKUP.txt) / 100;
-  const W = vw + LOCKUP.gap * vh + WORDMARK.w * s;
-  return { width: Math.round((height * W) / vh), height };
-}
-
 export function BrandLockup({ height, ink = COLORS.ink, coral = COLORS.coral, cut = 'full' }) {
   const c = CUTS[cut];
   const [vx, vy, vw, vh] = c.vb;

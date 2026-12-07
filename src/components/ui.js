@@ -125,20 +125,5 @@ export function Skeleton({ className }) {
   return <div className={clsx('animate-pulse rounded-field bg-surface-2', className)} aria-hidden />;
 }
 
-export function EmptyState({ icon: Icon, title, children, action }) {
-  return (
-    <div className="flex flex-col items-center rounded-card border border-dashed border-line px-6 py-12 text-center">
-      {Icon && (
-        <span className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-butter text-on-sticker">
-          <Icon className="h-6 w-6" aria-hidden />
-        </span>
-      )}
-      <h3 className="font-display text-lg font-bold">{title}</h3>
-      {children && <p className="mt-1 max-w-sm text-sm text-muted">{children}</p>}
-      {action && <div className="mt-5">{action}</div>}
-    </div>
-  );
-}
-
 // The logo lives in components/brand (Thumbprint mark + wordmark); re-exported here so existing imports keep working.
 export { Logo } from '@/components/brand';

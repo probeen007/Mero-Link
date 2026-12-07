@@ -1,8 +1,6 @@
 // src/libs/logger.js
 // Production-ready logging system
 
-import React from 'react';
-
 const LOG_LEVELS = {
   ERROR: 0,
   WARN: 1,
@@ -91,43 +89,3 @@ class Logger {
 
 export const logger = new Logger();
 
-// Error boundary for React components
-export function withErrorBoundary(Component) {
-  return class ErrorBoundary extends React.Component {
-    constructor(props) {
-      super(props);
-      this.state = { hasError: false, error: null };
-    }
-
-    static getDerivedStateFromError(error) {
-      return { hasError: true, error };
-    }
-
-    componentDidCatch(error, errorInfo) {
-      logger.error('React Error Boundary caught an error', {
-        error: error.message,
-        stack: error.stack,
-        errorInfo,
-      });
-    }
-
-    render() {
-      if (this.state.hasError) {
-        return (
-          <div className="error-boundary p-4 bg-red-50 border border-red-200 rounded">
-            <h2 className="text-red-800 font-bold">Something went wrong</h2>
-            <p className="text-red-600">We've logged this error and will fix it soon.</p>
-            <button
-              onClick={() => window.location.reload()}
-              className="mt-2 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
-            >
-              Reload Page
-            </button>
-          </div>
-        );
-      }
-
-      return <Component {...this.props} />;
-    }
-  };
-}

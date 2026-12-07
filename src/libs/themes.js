@@ -8,8 +8,6 @@ import { THEMES } from '@/libs/themeData';
 export { THEMES };
 
 export const THEME_KEYS = Object.keys(THEMES);
-// Every use tag in the library, for gallery filters.
-export const THEME_USES = [...new Set(THEME_KEYS.flatMap((k) => THEMES[k].for))].sort();
 export const DEFAULT_THEME = 'midnight';
 
 // Old theme keys (pre-redesign) mapped to their closest new theme.

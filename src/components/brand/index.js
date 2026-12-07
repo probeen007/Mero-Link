@@ -45,23 +45,6 @@ export function Mark({ size = '1.6em', cut = 'auto', mono = false, className, ti
   );
 }
 
-const WM_BOX = [-1, -72, WORDMARK.w + 2, 74];
-
-// "mero link" alone. `height` is the svg height (px number or CSS length).
-export function Wordmark({ height = '1.2em', className, title = 'Mero Link' }) {
-  return (
-    <svg
-      viewBox={WM_BOX.join(' ')}
-      className={clsx('shrink-0', className)}
-      style={{ height, width: 'auto', aspectRatio: `${WM_BOX[2]} / ${WM_BOX[3]}` }}
-      role="img"
-      aria-label={title}
-    >
-      <path d={WORDMARK.d} fill="currentColor" />
-    </svg>
-  );
-}
-
 // Lockup geometry in mark-height units (see merolink-dev/BRAND.md).
 function lockupGeo(cutKey) {
   const c = CUTS[cutKey];

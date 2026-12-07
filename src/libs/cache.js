@@ -73,18 +73,6 @@ export function cacheKey(...parts) {
   return parts.join(':');
 }
 
-export function getCachedOrFetch(key, fetchFn, ttl = 300000) {
-  const cached = cache.get(key);
-  if (cached !== undefined) {
-    return Promise.resolve(cached);
-  }
-
-  return fetchFn().then(result => {
-    cache.set(key, result, ttl);
-    return result;
-  });
-}
-
 // Cleanup on process exit
 if (typeof process !== 'undefined') {
   process.on('exit', () => cache.clear());

@@ -117,44 +117,10 @@ export async function getThumbnailUrl(videoInfo) {
 }
 
 /**
- * Extract title from URL or metadata
- */
-export function extractVideoTitle(url) {
-  if (!url) return 'Video';
-  
-  try {
-    // Try to extract from URL parameters or path
-    const urlObj = new URL(url);
-    const title = urlObj.searchParams.get('title') || url.split('/').pop();
-    return title.substring(0, 100); // Max 100 chars
-  } catch (e) {
-    return url.substring(0, 100);
-  }
-}
-
-/**
  * Generate unique video ID
  */
 export function generateVideoId() {
   return `vid_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
-}
-
-/**
- * Validate video array
- */
-export function validateVideosArray(videos) {
-  if (!Array.isArray(videos)) return [];
-  
-  return videos.filter(video => {
-    return (
-      video &&
-      typeof video === 'object' &&
-      video.url &&
-      isValidVideoUrl(video.url) &&
-      video.platform &&
-      ['youtube', 'vimeo', 'spotify', 'tiktok', 'other'].includes(video.platform)
-    );
-  });
 }
 
 /**
