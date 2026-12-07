@@ -2,6 +2,8 @@
 // live preview, the marketing hero and the /themes gallery. No hooks, so it
 // renders on the server; interactivity is limited to the VideoBlock island.
 import './profile.css';
+import './fx.css';
+import './fx-more.css';
 import Image from 'next/image';
 import { PiSealCheckFill, PiMapPinBold, PiArrowUpRightBold } from 'react-icons/pi';
 import { resolveTheme } from '@/libs/themes';
@@ -17,7 +19,8 @@ export default function ProfileView({ page, user, preview = false, still = false
   const name = page?.displayName || user?.name || (uri ? `@${uri}` : '');
   // next/image throws on anything but a full https URL (e.g. a half-typed URL in
   // the editor, or an old http:// avatar), so fall back to the default icon.
-  const avatar = /^https:\/\/[^\s/]+\.[^\s]+$/.test(user?.image || '') ? user.image : '/icon-192x192.png';
+  // Our own demo photos live under /images/demo.
+  const avatar = /^(https:\/\/[^\s/]+\.[^\s]+|\/images\/demo\/[a-z]+\.webp)$/.test(user?.image || '') ? user.image : '/icon-192x192.png';
   const socials = Object.entries(page?.buttons || {}).filter(([k, v]) => SOCIAL_MAP[k] && v);
   const blocks = (page?.links || []).filter((l) => !l.hidden && (l.type === 'header' ? l.title : /^https?:\/\/\S+\.\S/.test(l.url || '')));
   const videos = (page?.videos || []).filter((v) => v?.url);
