@@ -91,7 +91,7 @@ export default function Header() {
             <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}
               className={clsx('flex min-h-[56px] items-center rounded-tile px-4 font-display text-2xl font-bold hover:bg-surface-2', path === href && 'bg-surface-2')}>{label}</Link>
           ))}
-          <div aria-hidden className="my-4 h-8 shrink-0"><Pattern kind="bunting" /></div>
+          <div aria-hidden className="my-4 h-[30px] shrink-0"><Pattern kind="bunting" /></div>
           <div className="mt-auto grid gap-3">
             {authed ? (
               <Button href="/account" variant="ink" size="lg">Dashboard</Button>

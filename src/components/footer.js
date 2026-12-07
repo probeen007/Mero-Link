@@ -18,8 +18,8 @@ export default function Footer() {
   return (
     <footer className="mt-24 bg-surface-2">
       {/* Mixed-world skyline standing on the footer rule. Cropped, not squeezed, on phones. */}
-      <div aria-hidden className="print overflow-hidden">
-        <CitySkyline preserve="xMidYMax slice" className="mx-auto h-24 w-full max-w-[1400px] sm:h-36 lg:h-44" />
+      <div aria-hidden className="print mx-auto max-w-[1100px] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+        <CitySkyline preserve="xMidYMax slice" className="h-24 w-full sm:h-auto" />
       </div>
       <div>
         <div className="shell grid gap-10 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
@@ -42,7 +42,7 @@ export default function Footer() {
             </nav>
           ))}
         </div>
-        <div aria-hidden className="h-3"><Pattern kind="bunting" className="text-ink opacity-90" /></div>
+        <div aria-hidden className="h-[30px]"><Pattern kind="bunting" className="text-ink opacity-90" /></div>
         <div className="shell flex flex-wrap justify-between gap-2 py-6 text-sm text-muted">
           <p>© {new Date().getFullYear()} Mero Link</p>
           <p>Made in Kathmandu</p>

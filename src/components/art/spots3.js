@@ -79,7 +79,8 @@ const FILL = { sky: 'fill-sky', pink: 'fill-pink', lime: 'fill-lime', butter: 'f
 // A garland of link cards pinned to a string. Client leaf: each card sways from its pin.
 export function LinkGarland({ className, count = 9, sag = 40 }) {
   const cards = Array.from({ length: count }, (_, i) => {
-    const t = (i + 0.5) / count;
+    const u = (i + 0.5) / count;
+    const t = 0.07 + 0.86 * u; // keep the end cards (and their sway) inside the box
     return { t, y: 12 + sag * 4 * t * (1 - t) - 2, ink: CARD_INKS[i % 5], delay: (i % 5) * 0.4 };
   });
   return (
