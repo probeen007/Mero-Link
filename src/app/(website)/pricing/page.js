@@ -3,7 +3,6 @@ import JsonLd from '@/components/JsonLd';
 import { Button } from '@/components/ui';
 import { PriceTag, InRegister, Print } from '@/components/art';
 import { breadcrumbLd, faqLd } from '@/libs/structuredData';
-import { CONTACT_EMAIL } from '@/libs/site';
 import { THEME_KEYS } from '@/libs/themes';
 import { pageMeta } from '@/libs/seo';
 
@@ -11,7 +10,7 @@ const N = THEME_KEYS.length;
 
 export const metadata = pageMeta({
   title: 'Pricing: free link in bio',
-  description: `Mero Link is free: unlimited links, ${N} animated themes, a theme builder, videos, QR codes and 30-day analytics. Pro with custom domains is coming.`,
+  description: `Mero Link is free: unlimited links, ${N} animated themes, a theme builder, videos, QR codes and 30-day analytics. No paid plans.`,
   path: '/pricing',
 });
 
@@ -25,12 +24,10 @@ const FREE = [
   'QR code and share card',
 ];
 
-const PRO = ['Everything in Free', 'Use your own domain', 'Remove the Mero Link badge', 'Priority support'];
-
 const FAQ = [
   { q: 'Is the free plan really free?', a: 'Yes. No trial, no card. The free plan includes every feature listed and has no link limit.' },
-  { q: 'When is Pro coming?', a: 'We are building it now. Pages on the free plan will keep working exactly as they do today.' },
-  { q: 'Will I lose anything if I stay on Free?', a: 'No. Pro only adds a custom domain, badge removal and priority support.' },
+  { q: 'Are there paid plans?', a: 'Not right now. Everything on this page is what you get, for free.' },
+  { q: 'If paid extras ever arrive, will my free page change?', a: 'No. Anything listed here stays free, and your page keeps working exactly as it does today.' },
 ];
 
 export default function PricingPage() {
@@ -43,7 +40,7 @@ export default function PricingPage() {
         <div>
           <h1 className="font-display text-[clamp(2.75rem,7vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">Free. No catch.</h1>
           <p className="mt-6 max-w-md text-lg text-muted">
-            Everything you need for a page that is all you costs nothing. A Pro plan will add a few extras for brands.
+            Everything you need for a page that is all you costs nothing. No paid plans, no trial, no card.
           </p>
         </div>
         <InRegister className="mx-auto w-full max-w-[420px] md:ml-auto">
@@ -51,10 +48,10 @@ export default function PricingPage() {
         </InRegister>
       </section>
 
-      {/* Ticket: one stub per plan, perforated edge */}
-      <section className="shell" aria-label="Plans">
-        <div className="grid md:grid-cols-[1.6fr_1fr]">
-          <Print className="relative border-2 border-ink bg-surface p-7 shadow-sticker sm:p-10 md:rounded-l-panel md:border-r-0">
+      {/* One plan: free */}
+      <section className="shell" aria-label="What you get">
+        <div className="mx-auto max-w-3xl">
+          <Print className="relative border-2 border-ink bg-surface p-7 shadow-sticker sm:p-10 rounded-panel">
             <div className="flex flex-wrap items-baseline gap-x-4">
               <h2 className="font-display text-3xl font-extrabold">Free</h2>
               <p><span className="font-display text-5xl font-extrabold">$0</span> <span className="text-muted">forever</span></p>
@@ -70,23 +67,6 @@ export default function PricingPage() {
             <Button href="/login" size="lg" className="mt-9 w-full sm:w-auto">Claim your link</Button>
           </Print>
 
-          <div className="flex flex-col border-2 border-dashed border-ink bg-bg p-7 sm:p-10 md:rounded-r-panel md:border-l-2">
-            <h2 className="font-display text-3xl font-extrabold">Pro</h2>
-            <p className="mt-2 inline-flex w-fit rounded-full bg-butter px-3 py-1 text-xs font-bold text-on-sticker">Coming soon</p>
-            <ul className="mt-6 grid gap-3 text-muted">
-              {PRO.map((f) => (
-                <li key={f} className="flex gap-3"><PiCheckBold className="mt-1 shrink-0 text-accent-text" aria-hidden /> {f}</li>
-              ))}
-            </ul>
-            <div className="mt-auto pt-8">
-              <a
-                href={`mailto:${CONTACT_EMAIL}?subject=Mero%20Link%20Pro%20waitlist`}
-                className="inline-flex h-12 w-full items-center justify-center rounded-full border-2 border-ink font-semibold transition-colors hover:bg-ink hover:text-bg"
-              >
-                Join the waitlist
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 
