@@ -210,7 +210,6 @@
       radial-gradient(30% 40% at 52% 100%, rgb(var(--lime) / calc(0.6 * var(--glow))), transparent 70%),
       radial-gradient(28% 36% at 30% 4%, rgb(var(--butter) / calc(0.8 * var(--glow))), transparent 70%);
   }
-  .bg-tint-pink { background-color: rgb(var(--pink) / calc(0.28 * var(--glow))); }
   .bg-tint-sky { background-color: rgb(var(--sky) / calc(0.28 * var(--glow))); }
   .bg-tint-lime { background-color: rgb(var(--lime) / calc(0.3 * var(--glow))); }
   .no-scrollbar {
