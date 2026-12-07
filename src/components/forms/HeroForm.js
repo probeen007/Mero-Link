@@ -51,7 +51,7 @@ export default function HeroForm({ className, dark = false }) {
         </label>
         <button type="submit" className={clsx('inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-2xl px-6 font-semibold transition-transform hover:-translate-y-0.5 active:translate-y-0',
           dark ? 'bg-[#111014] text-white' : 'bg-accent text-accent-ink')}>
-          Claim your link <PiArrowRightBold aria-hidden />
+          Claim it <PiArrowRightBold aria-hidden />
         </button>
       </div>
     </form>
