@@ -130,7 +130,7 @@ export function LostMap({ className, title }) {
           <Ink w={3}><I d="M36 62 112 48v156l-76 14Z" /><I d="M112 48 208 62v156l-96-14Z" /><I d="M208 62 284 48v156l-76 14Z" /></Ink>
           <path d="M54 190C80 150 110 196 140 160S190 140 214 108" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeDasharray="1 8" />
           <Ink w={5}><I d="M222 102l24 24M246 102l-24 24" stroke="rgb(var(--accent))" /></Ink>
-          <Ink w={3.2}><I d="M258 46c0-9 7-15 15-15s15 6 15 14c0 9-8 11-14 17-2 3-2 6-2 9" /><circle cx="272" cy="100" r="2.2" fill="currentColor" /></Ink>
+          <g transform="translate(-122 -32)"><Ink w={3.2}><I d="M258 46c0-9 7-15 15-15s15 6 15 14c0 9-8 11-14 17-2 3-2 6-2 9" /></Ink><circle cx="272" cy="87" r="2.4" fill="currentColor" /></g>
           <Spark x={44} y={34} s={0.8} ink="pink" />
         </>
       )}
@@ -200,7 +200,7 @@ export function CafeTable({ className, title }) {
           <Spot><F ink="paper" d="M92 112h76l-10 34H102Z" /><F ink="coral" d="M92 112h76l-2 10H94Z" /></Spot>
           <path d="M104 130h46l-3 14h-40Z" fill={h.ink} opacity="0.5" />
           <Ink w={2.6}><I d="M92 112h76l-10 34H102Z" /><I d="M168 118c18 0 18 18 0 20" /><I d="M84 148h92" /></Ink>
-          <Spot><ellipse cx="226" cy="140" rx="42" ry="10" className="fill-paper" /></Spot>
+          <Spot><ellipse cx="226" cy="140" rx="42" ry="10" className="fill-bg" /></Spot>
           <Ink w={2.2}><ellipse cx="226" cy="140" rx="42" ry="10" /></Ink>
           {[200, 222, 244].map((x, i) => (
             <g key={x}>

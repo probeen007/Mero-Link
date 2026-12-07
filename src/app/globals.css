@@ -87,6 +87,12 @@
 }
 
 @layer components {
+  /* A bare .grid has one implicit column sized to its widest child, so a fixed-width child
+     (phone, thumbnail, long word) stretches the whole page on phones. Default to one shrinkable
+     column; any grid-cols-* utility still wins because utilities come later. */
+  :where(.grid:not([class*='grid-flow-col'])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .shell {
     @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
