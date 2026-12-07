@@ -10,6 +10,7 @@ import { resolveTheme, normalizeThemeKey } from '@/libs/themes';
 import { SOCIAL_MAP, socialHref } from '@/libs/socials';
 import { Backdrop, Overlay } from './Effects';
 import VideoBlock from './VideoBlock';
+import { extractVideoInfo } from '@/libs/videoExtractor';
 
 // `still`: thumbnail mode for galleries, rendered inside other links/buttons,
 // so it must not contain anchors or interactive elements of its own.
@@ -23,7 +24,7 @@ export default function ProfileView({ page, user, preview = false, still = false
   const avatar = /^(https:\/\/[^\s/]+\.[^\s]+|\/images\/demo\/[a-z]+\.webp)$/.test(user?.image || '') ? user.image : '/icon-192x192.png';
   const socials = Object.entries(page?.buttons || {}).filter(([k, v]) => Object.hasOwn(SOCIAL_MAP, k) && v);
   const blocks = (page?.links || []).filter((l) => !l.hidden && (l.type === 'header' ? l.title : /^https?:\/\/\S+\.\S/.test(l.url || '')));
-  const videos = (page?.videos || []).filter((v) => v?.url);
+  const videos = (page?.videos || []).filter((v) => extractVideoInfo(v?.url));
   const layout = ['grid', 'compact'].includes(page?.linkStyle) ? page.linkStyle : 'list';
   const videoBlock = videos.length > 0 && !still ? <VideoBlock videos={videos} /> : null;
   const videosFirst = page?.videoPosition !== 'after';

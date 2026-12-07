@@ -3,11 +3,14 @@
 // click, so no third-party player loads until a visitor asks for it.
 import { useState } from 'react';
 import { PiPlayFill } from 'react-icons/pi';
+import { extractVideoInfo } from '@/libs/videoExtractor';
 import { SiSpotify, SiTiktok, SiVimeo, SiYoutube } from 'react-icons/si';
 
 const PLATFORM_ICON = { youtube: SiYoutube, vimeo: SiVimeo, spotify: SiSpotify, tiktok: SiTiktok };
 
 function Media({ video }) {
+  // The iframe src is rebuilt from provider + ID, never taken from the stored string.
+  const embed = extractVideoInfo(video.url)?.embedUrl;
   const [playing, setPlaying] = useState(false);
   const Icon = PLATFORM_ICON[video.platform] || PiPlayFill;
   const tall = video.platform === 'tiktok';
@@ -16,9 +19,11 @@ function Media({ video }) {
   return (
     <figure className="ml-media" data-tall={tall || undefined}>
       <div className="ml-media-frame">
-        {playing ? (
+        {playing && embed ? (
           <iframe
-            src={video.url}
+            src={embed}
+            sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
+            referrerPolicy="strict-origin-when-cross-origin"
             title={title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
             allowFullScreen

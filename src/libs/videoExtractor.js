@@ -2,83 +2,79 @@
 // Handle video/audio URL extraction, validation, and thumbnail generation
 
 /**
- * Extract media information from URL
- * Supports YouTube, Vimeo, Spotify, TikTok, and generic video URLs
+ * Extract media information from a URL. Only real YouTube, Vimeo, Spotify and
+ * TikTok URLs pass: the URL is parsed, the host must match exactly, the path is
+ * anchored, and the embed URL is rebuilt from provider + validated ID only.
+ * Anything else (other hosts, look-alikes, data:, javascript:) returns null.
  */
+const YT_HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com']);
+const TT_HOSTS = new Set(['tiktok.com', 'www.tiktok.com']);
+const YT_ID = /^[a-zA-Z0-9_-]{11}$/;
+
 export function extractVideoInfo(url) {
-  if (!url || typeof url !== 'string') {
-    return null;
+  if (!url || typeof url !== 'string') return null;
+
+  let u;
+  try { u = new URL(url.trim()); } catch { return null; }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+  if (u.username || u.password || u.port) return null;
+  const host = u.hostname.toLowerCase();
+  const path = u.pathname.replace(/\/+$/, '');
+  let m;
+
+  let ytId = null;
+  if (host === 'youtu.be') ytId = path.slice(1);
+  else if (YT_HOSTS.has(host)) {
+    if (path === '/watch') ytId = u.searchParams.get('v');
+    else if ((m = path.match(/^\/embed\/([^/]+)$/))) ytId = m[1];
+  }
+  if (ytId && YT_ID.test(ytId)) {
+    return {
+      platform: 'youtube',
+      videoId: ytId,
+      thumbnail: `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`,
+      embedUrl: `https://www.youtube.com/embed/${ytId}`,
+      title: `YouTube Video ${ytId.substring(0, 5)}`,
+    };
   }
 
-  url = url.trim();
-
-  // YouTube patterns
-  const youtubePatterns = [
-    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
-    /youtube\.com\/watch\?.*v=([a-zA-Z0-9_-]{11})/,
-  ];
-
-  for (const pattern of youtubePatterns) {
-    const match = url.match(pattern);
-    if (match) {
+  if (host === 'vimeo.com' || host === 'www.vimeo.com' || host === 'player.vimeo.com') {
+    m = path.match(host === 'player.vimeo.com' ? /^\/video\/(\d{1,12})$/ : /^\/(\d{1,12})$/);
+    if (m) {
       return {
-        platform: 'youtube',
-        videoId: match[1],
-        thumbnail: `https://img.youtube.com/vi/${match[1]}/hqdefault.jpg`,
-        embedUrl: `https://www.youtube.com/embed/${match[1]}`,
-        title: `YouTube Video ${match[1].substring(0, 5)}`
+        platform: 'vimeo',
+        videoId: m[1],
+        thumbnail: `https://vimeo.com/api/v2/video/${m[1]}.json`,
+        embedUrl: `https://player.vimeo.com/video/${m[1]}`,
+        title: `Vimeo Video ${m[1]}`,
       };
     }
   }
 
-  // Vimeo patterns
-  const vimeoMatch = url.match(/(?:vimeo\.com\/|player\.vimeo\.com\/video\/)(\d+)/);
-  if (vimeoMatch) {
-    return {
-      platform: 'vimeo',
-      videoId: vimeoMatch[1],
-      thumbnail: `https://vimeo.com/api/v2/video/${vimeoMatch[1]}.json`,
-      embedUrl: `https://player.vimeo.com/video/${vimeoMatch[1]}`,
-      title: `Vimeo Video ${vimeoMatch[1]}`
-    };
+  if (host === 'open.spotify.com') {
+    m = path.match(/^\/(?:embed\/)?(track|playlist|album|artist|show|episode)\/([a-zA-Z0-9]{1,40})$/);
+    if (m) {
+      return {
+        platform: 'spotify',
+        videoId: m[2],
+        thumbnail: '', // Styled natively in UI
+        embedUrl: `https://open.spotify.com/embed/${m[1]}/${m[2]}`,
+        title: `Spotify ${m[1].charAt(0).toUpperCase() + m[1].slice(1)}`,
+      };
+    }
   }
 
-  // Spotify patterns
-  const spotifyMatch = url.match(/open\.spotify\.com\/(?:embed\/)?(track|playlist|album|artist|show|episode)\/([a-zA-Z0-9]+)/);
-  if (spotifyMatch) {
-    const type = spotifyMatch[1];
-    const id = spotifyMatch[2];
-    return {
-      platform: 'spotify',
-      videoId: id,
-      thumbnail: '', // Styled natively in UI
-      embedUrl: `https://open.spotify.com/embed/${type}/${id}`,
-      title: `Spotify ${type.charAt(0).toUpperCase() + type.slice(1)}`
-    };
-  }
-
-  // TikTok patterns
-  const tiktokMatch = url.match(/tiktok\.com\/@([a-zA-Z0-9_.]+)\/video\/(\d+)/) || url.match(/tiktok\.com\/(?:v|embed\/v2)\/(\d+)/);
-  if (tiktokMatch) {
-    const videoId = tiktokMatch[1] && !isNaN(tiktokMatch[1]) ? tiktokMatch[1] : tiktokMatch[2];
-    return {
-      platform: 'tiktok',
-      videoId: videoId,
-      thumbnail: '', // Styled natively in UI
-      embedUrl: `https://www.tiktok.com/embed/v2/${videoId}`,
-      title: `TikTok Video`
-    };
-  }
-
-  // Generic video URL (direct MP4, WebM, etc.)
-  if (url.includes('.mp4') || url.includes('.webm') || url.includes('.mov') || url.includes('.avi')) {
-    return {
-      platform: 'other',
-      videoId: url.split('/').pop(),
-      thumbnail: '', // Will be handled as fallback
-      embedUrl: url,
-      title: url.split('/').pop()
-    };
+  if (TT_HOSTS.has(host)) {
+    m = path.match(/^\/@[a-zA-Z0-9_.]+\/video\/(\d{1,25})$/) || path.match(/^\/(?:v|embed\/v2)\/(\d{1,25})$/);
+    if (m) {
+      return {
+        platform: 'tiktok',
+        videoId: m[1],
+        thumbnail: '', // Styled natively in UI
+        embedUrl: `https://www.tiktok.com/embed/v2/${m[1]}`,
+        title: 'TikTok Video',
+      };
+    }
   }
 
   return null;
@@ -116,40 +112,8 @@ export function generateVideoId() {
 }
 
 /**
- * Sanitize video URL (remove tracking params, etc.)
+ * Canonical embed URL for a supported video URL, or '' when it is not one.
  */
 export function sanitizeVideoUrl(url) {
-  if (!url) return '';
-  
-  try {
-    const urlObj = new URL(url);
-    
-    // For YouTube
-    if (urlObj.hostname.includes('youtube.com') || urlObj.hostname.includes('youtu.be')) {
-      const videoInfo = extractVideoInfo(url);
-      if (videoInfo) return videoInfo.embedUrl;
-    }
-    
-    // For Vimeo
-    if (urlObj.hostname.includes('vimeo.com')) {
-      const videoInfo = extractVideoInfo(url);
-      if (videoInfo) return videoInfo.embedUrl;
-    }
-
-    // For Spotify
-    if (urlObj.hostname.includes('spotify.com')) {
-      const videoInfo = extractVideoInfo(url);
-      if (videoInfo) return videoInfo.embedUrl;
-    }
-    
-    // For TikTok
-    if (urlObj.hostname.includes('tiktok.com')) {
-      const videoInfo = extractVideoInfo(url);
-      if (videoInfo) return videoInfo.embedUrl;
-    }
-    
-    return url;
-  } catch (e) {
-    return url;
-  }
+  return extractVideoInfo(url)?.embedUrl || '';
 }
