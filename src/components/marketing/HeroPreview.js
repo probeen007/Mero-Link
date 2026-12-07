@@ -33,7 +33,7 @@ export default function HeroPreview({ children, scene }) {
   const page = previewPage({ name: who.name, theme, use });
 
   return (
-    <section className="shell grid items-center gap-10 pb-16 pt-8 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-8 lg:pb-24 lg:pt-14">
+    <section className="shell grid items-center gap-10 pb-10 pt-8 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-8 lg:pb-12 lg:pt-14">
       <div className="min-w-0">
         {children}
         <form onSubmit={(e) => { e.preventDefault(); window.location.assign(claimHref(who.handle, theme)); }}
@@ -80,8 +80,8 @@ export default function HeroPreview({ children, scene }) {
         <div className="relative flex justify-center">
           <p className="sr-only" aria-live="polite">Preview of merolink.me/{who.handle || 'yourname'} in the {THEMES[theme].name} theme.</p>
           <motion.div key={`${useKey}-${theme}`} initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
-            className="ml-initials w-[17.5rem] max-w-full" style={{ '--ini': JSON.stringify(who.initials) }} aria-hidden>
-            <PhoneFrame>
+            className="ml-initials" style={{ '--ini': JSON.stringify(who.initials) }} aria-hidden>
+            <PhoneFrame width={320}>
               <ProfileView page={page} user={{ image: '' }} uri={who.handle || 'yourname'} preview still />
             </PhoneFrame>
           </motion.div>

@@ -39,7 +39,7 @@ export default function Home() {
       </HeroPreview>
 
       {/* Identity hub */}
-      <section className="shell py-20 lg:py-28" aria-labelledby="id-h">
+      <section className="shell pb-20 pt-12 lg:pb-28 lg:pt-16" aria-labelledby="id-h">
         <Reveal>
           <h2 id="id-h" className={`${H2} max-w-2xl`}>Everything you are online, in one place</h2>
           <p className="mt-4 max-w-xl text-lg text-muted">

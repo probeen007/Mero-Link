@@ -149,8 +149,8 @@ export default function Tutorial({ className }) {
           <p className="mb-4 font-display text-xl font-bold">{c.title}</p>
           <Pane ch={s.ch} tick={s.tick} />
         </div>
-        <div className={clsx('mx-auto w-60', !v.photo && 'ml-initials')} style={{ '--ini': JSON.stringify(initials) }}>
-          <PhoneFrame><ProfileView page={page} user={{ image: v.photo ? '/images/demo/mira.webp' : '' }} uri={HANDLE} preview still /></PhoneFrame>
+        <div className={clsx('mx-auto', !v.photo && 'ml-initials')} style={{ '--ini': JSON.stringify(initials) }}>
+          <PhoneFrame width={260}><ProfileView page={page} user={{ image: v.photo ? '/images/demo/mira.webp' : '' }} uri={HANDLE} preview still /></PhoneFrame>
         </div>
       </div>
 
