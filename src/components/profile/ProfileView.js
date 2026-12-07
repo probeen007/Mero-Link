@@ -6,7 +6,7 @@ import './fx.css';
 import './fx-more.css';
 import Image from 'next/image';
 import { PiSealCheckFill, PiMapPinBold, PiArrowUpRightBold } from 'react-icons/pi';
-import { resolveTheme } from '@/libs/themes';
+import { resolveTheme, normalizeThemeKey } from '@/libs/themes';
 import { SOCIAL_MAP, socialHref } from '@/libs/socials';
 import { Backdrop, Overlay } from './Effects';
 import VideoBlock from './VideoBlock';
@@ -103,10 +103,20 @@ export default function ProfileView({ page, user, preview = false, still = false
 
         {!videosFirst && videoBlock}
 
-        <footer className="ml-foot">
+        <footer className="ml-foot" style={{ gap: 8, flexWrap: 'wrap' }}>
           <A className="ml-made" {...(!still && { href: `/?ref=${encodeURIComponent(uri || 'profile')}` })}>
             <span className="ml-made-mark">m</span> Made with Mero Link
           </A>
+          {!still && !preview && (
+            <a
+              className="ml-made"
+              href={`/login?theme=${normalizeThemeKey(page?.theme)}`}
+              aria-label="Get this look: start your own page with this theme"
+              style={{ padding: '6px 14px', color: 'var(--p-fg)', boxShadow: 'inset 0 0 0 1px var(--mix-2)' }}
+            >
+              Get this look
+            </a>
+          )}
         </footer>
       </div>
 

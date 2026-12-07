@@ -1,32 +1,31 @@
 import { PiCheckBold } from 'react-icons/pi';
 import JsonLd from '@/components/JsonLd';
 import { Button } from '@/components/ui';
+import { PriceTag, InRegister, Print } from '@/components/art';
 import { breadcrumbLd, faqLd } from '@/libs/structuredData';
 import { CONTACT_EMAIL } from '@/libs/site';
+import { THEME_KEYS } from '@/libs/themes';
 import { pageMeta } from '@/libs/seo';
+
+const N = THEME_KEYS.length;
 
 export const metadata = pageMeta({
   title: 'Pricing: free link in bio',
-  description: 'Mero Link is free: unlimited links, 16 animated themes, a theme builder, videos, QR codes and 30-day analytics. Pro with custom domains is coming.',
+  description: `Mero Link is free: unlimited links, ${N} animated themes, a theme builder, videos, QR codes and 30-day analytics. Pro with custom domains is coming.`,
   path: '/pricing',
 });
 
 const FREE = [
   'Your own merolink.me/name',
   'Unlimited links, section headers and featured links',
-  'All 16 animated themes',
+  `All ${N} animated themes`,
   'Theme builder: colors, fonts, buttons, backgrounds',
   'YouTube, Vimeo, Spotify and TikTok embeds',
   '30-day analytics with per-link click rates',
   'QR code and share card',
 ];
 
-const PRO = [
-  'Everything in Free',
-  'Use your own domain',
-  'Remove the Mero Link badge',
-  'Priority support',
-];
+const PRO = ['Everything in Free', 'Use your own domain', 'Remove the Mero Link badge', 'Priority support'];
 
 const FAQ = [
   { q: 'Is the free plan really free?', a: 'Yes. No trial, no card. The free plan includes every feature listed and has no link limit.' },
@@ -38,62 +37,72 @@ export default function PricingPage() {
   return (
     <>
       <JsonLd data={[breadcrumbLd('Pricing', '/pricing'), faqLd(FAQ)]} />
-      <section className="shell pb-14 pt-14 sm:pt-20">
-        <h1 className="max-w-3xl font-display text-[clamp(2.75rem,7vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
-          Free. Actually free.
-        </h1>
-        <p className="mt-6 max-w-xl text-lg text-muted">Everything you need for a great bio page costs nothing. Pro will add a few extras for brands.</p>
+
+      {/* Poster hero: the price tag is the explanation */}
+      <section className="shell grid items-center gap-8 pb-12 pt-12 sm:pt-16 md:grid-cols-[1fr_1fr]">
+        <div>
+          <h1 className="font-display text-[clamp(2.75rem,7vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">Free. No catch.</h1>
+          <p className="mt-6 max-w-md text-lg text-muted">
+            Everything you need for a page that is all you costs nothing. A Pro plan will add a few extras for brands.
+          </p>
+        </div>
+        <InRegister className="mx-auto w-full max-w-[420px] md:ml-auto">
+          <PriceTag title="A tag marked free, tied to a shopping bag" className="w-full" />
+        </InRegister>
       </section>
 
-      <section className="shell grid gap-5 md:grid-cols-[1.25fr_1fr]" aria-label="Plans">
-        <div className="rounded-[32px] border-2 border-ink bg-surface p-8 shadow-sticker sm:p-10">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className="font-display text-3xl font-extrabold">Free</h2>
-            <p><span className="font-display text-5xl font-extrabold">$0</span> <span className="text-muted">forever</span></p>
-          </div>
-          <ul className="mt-8 grid gap-3.5">
-            {FREE.map((f) => (
-              <li key={f} className="flex gap-3">
-                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-lime text-on-sticker"><PiCheckBold className="h-3 w-3" aria-hidden /></span>
-                {f}
-              </li>
-            ))}
-          </ul>
-          <Button href="/login" size="lg" className="mt-10 w-full">Claim your link</Button>
-        </div>
-
-        <div className="flex flex-col rounded-[32px] bg-ink p-8 text-bg sm:p-10">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className="font-display text-3xl font-extrabold">Pro</h2>
-            <p><span className="font-display text-5xl font-extrabold">$8</span> <span className="opacity-60">/ month</span></p>
-          </div>
-          <p className="mt-2 inline-flex w-fit rounded-full bg-butter px-3 py-1 text-xs font-bold text-on-sticker">Coming soon</p>
-          <ul className="mt-8 grid gap-3.5">
-            {PRO.map((f) => (
-              <li key={f} className="flex gap-3 opacity-90">
-                <PiCheckBold className="mt-1 shrink-0 text-accent" aria-hidden /> {f}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-auto pt-10">
-            <a href={`mailto:${CONTACT_EMAIL}?subject=Mero%20Link%20Pro%20waitlist`}
-              className="inline-flex h-14 w-full items-center justify-center rounded-full border border-bg/25 font-semibold transition-colors hover:bg-bg/10">
-              Join the waitlist
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="shell mt-24 grid gap-10 lg:grid-cols-[1fr_1.6fr]" aria-labelledby="pfaq">
-        <h2 id="pfaq" className="font-display text-4xl font-extrabold tracking-tight">Pricing questions</h2>
-        <dl className="grid gap-8">
-          {FAQ.map(({ q, a }) => (
-            <div key={q}>
-              <dt className="font-display text-lg font-bold">{q}</dt>
-              <dd className="mt-2 text-muted">{a}</dd>
+      {/* Ticket: one stub per plan, perforated edge */}
+      <section className="shell" aria-label="Plans">
+        <div className="grid md:grid-cols-[1.6fr_1fr]">
+          <Print className="relative border-2 border-ink bg-surface p-7 shadow-sticker sm:p-10 md:rounded-l-panel md:border-r-0">
+            <div className="flex flex-wrap items-baseline gap-x-4">
+              <h2 className="font-display text-3xl font-extrabold">Free</h2>
+              <p><span className="font-display text-5xl font-extrabold">$0</span> <span className="text-muted">forever</span></p>
             </div>
+            <ul className="mt-7 grid gap-3 sm:grid-cols-1">
+              {FREE.map((f) => (
+                <li key={f} className="flex gap-3">
+                  <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-lime text-on-sticker"><PiCheckBold className="h-3 w-3" aria-hidden /></span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <Button href="/login" size="lg" className="mt-9 w-full sm:w-auto">Claim your link</Button>
+          </Print>
+
+          <div className="flex flex-col border-2 border-dashed border-ink bg-bg p-7 sm:p-10 md:rounded-r-panel md:border-l-2">
+            <h2 className="font-display text-3xl font-extrabold">Pro</h2>
+            <p className="mt-2 inline-flex w-fit rounded-full bg-butter px-3 py-1 text-xs font-bold text-on-sticker">Coming soon</p>
+            <ul className="mt-6 grid gap-3 text-muted">
+              {PRO.map((f) => (
+                <li key={f} className="flex gap-3"><PiCheckBold className="mt-1 shrink-0 text-accent-text" aria-hidden /> {f}</li>
+              ))}
+            </ul>
+            <div className="mt-auto pt-8">
+              <a
+                href={`mailto:${CONTACT_EMAIL}?subject=Mero%20Link%20Pro%20waitlist`}
+                className="inline-flex h-12 w-full items-center justify-center rounded-full border-2 border-ink font-semibold transition-colors hover:bg-ink hover:text-bg"
+              >
+                Join the waitlist
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="shell mt-20 grid gap-8 lg:grid-cols-[1fr_1.6fr]" aria-labelledby="pfaq">
+        <h2 id="pfaq" className="font-display text-4xl font-extrabold tracking-tight">Pricing questions</h2>
+        <div className="grid divide-y divide-line border-y border-line">
+          {FAQ.map(({ q, a }) => (
+            <details key={q} className="group py-4">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold [&::-webkit-details-marker]:hidden">
+                {q}
+                <span className="text-2xl leading-none transition-transform group-open:rotate-45" aria-hidden>+</span>
+              </summary>
+              <p className="mt-2 max-w-xl text-muted">{a}</p>
+            </details>
           ))}
-        </dl>
+        </div>
       </section>
     </>
   );
