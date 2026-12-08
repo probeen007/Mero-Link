@@ -6,3 +6,7 @@
   content: var(--ini); position: absolute; inset: 0; display: grid; place-items: center;
   color: var(--p-card-fg); font-family: var(--p-font-display); font-weight: 800; font-size: 2.4rem; letter-spacing: -0.02em;
 }
+
+/* Blinking caret in the empty address field. Under reduced motion the global rule stops it, so it stays visible. */
+.ml-caret { animation: ml-caret 1.1s steps(1) infinite; }
+@keyframes ml-caret { 50% { opacity: 0; } }

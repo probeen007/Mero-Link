@@ -1,26 +1,20 @@
 'use client';
-import { SITE_HOST } from '@/libs/site';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { signIn, useSession } from 'next-auth/react';
 import clsx from 'clsx';
 import { PiArrowRightBold } from 'react-icons/pi';
+import { SITE_HOST } from '@/libs/site';
+import { Button } from '@/components/ui';
+import '@/components/marketing/marketing.css';
 
-const SAMPLES = ['aarya', 'rohanbeats', 'miraclay', 'studiomora', 'yourname'];
-
-export default function HeroForm({ className }) {
+// The address is the form: "host/" in muted type, then the name being typed.
+// size "xl" sets it at headline scale (hero); "md" is a single row (page ends, secondary pages).
+export default function HeroForm({ className, size = 'md', children }) {
   const router = useRouter();
   const { status } = useSession();
   const [value, setValue] = useState('');
-  const [hint, setHint] = useState(SAMPLES[0]);
-
-  // Rotate the placeholder through sample names while the field is empty.
-  useEffect(() => {
-    if (value) return;
-    let i = 0;
-    const id = setInterval(() => setHint(SAMPLES[(i = (i + 1) % SAMPLES.length)]), 2200);
-    return () => clearInterval(id);
-  }, [value]);
+  const xl = size === 'xl';
 
   async function onSubmit(ev) {
     ev.preventDefault();
@@ -34,25 +28,23 @@ export default function HeroForm({ className }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className={clsx('w-full max-w-lg', className)}>
-      <div className="flex flex-col gap-2 rounded-3xl border border-line bg-surface p-1.5 shadow-lift focus-within:border-ink/40 sm:flex-row sm:items-center sm:rounded-full">
-        <label className="flex min-w-0 flex-1 items-center px-3.5">
-          <span className="shrink-0 font-medium text-muted">{SITE_HOST}/</span>
-          <input
-            value={value}
-            onChange={(e) => setValue(e.target.value.replace(/\s/g, ''))}
-            placeholder={hint}
-            aria-label="Pick your username"
-            autoCapitalize="none"
-            spellCheck={false}
-            maxLength={30}
-            className="h-12 min-w-0 flex-1 bg-transparent font-medium outline-none placeholder:text-muted/70"
-          />
-        </label>
-        <button type="submit" className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 font-semibold text-accent-ink transition-[filter] hover:brightness-95">
-          Claim it <PiArrowRightBold aria-hidden />
-        </button>
-      </div>
+    <form onSubmit={onSubmit} className={clsx('w-full', className)}>
+      <label className={clsx('flex flex-wrap items-baseline border-b-2 border-line pb-1 transition-colors focus-within:border-ink',
+        xl ? 'font-display font-semibold leading-[1.1] tracking-[-0.04em] text-[clamp(1.625rem,6.2vw,5rem)]' : 'text-xl font-medium sm:text-2xl')}>
+        <span className="text-muted [overflow-wrap:anywhere]">{SITE_HOST}/</span>
+        <input
+          value={value}
+          onChange={(e) => setValue(e.target.value.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 30))}
+          placeholder="yourname"
+          aria-label="Pick your username"
+          autoCapitalize="none" autoComplete="off" spellCheck={false} maxLength={30}
+          className="peer order-2 min-w-[8ch] flex-1 bg-transparent py-1 caret-accent outline-none placeholder:text-muted/45"
+        />
+        {/* Blinking caret while the field is empty and unfocused; the real caret takes over on focus. */}
+        <span aria-hidden className="ml-caret pointer-events-none order-1 -mr-[3px] hidden h-[0.85em] w-[3px] self-center rounded-full bg-accent peer-placeholder-shown:block peer-focus:!hidden" />
+      </label>
+      {children}
+      <Button type="submit" variant="solid" size="lg" className="mt-6">Claim your link <PiArrowRightBold aria-hidden /></Button>
     </form>
   );
 }
