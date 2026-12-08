@@ -5,6 +5,7 @@
 // Autoplays only while in view. Under reduced motion it never plays: each chapter shows its finished state
 // and the buttons step through. Captions are real text in a live region; the visual stage is aria-hidden.
 import { useEffect, useRef, useState } from 'react';
+import { SITE_HOST } from '@/libs/site';
 import clsx from 'clsx';
 import { useInView, useReducedMotion } from 'framer-motion';
 import { PiPlayFill, PiPauseFill, PiCaretLeftBold, PiCaretRightBold, PiDotsSixVerticalBold, PiCopyBold, PiCheckBold, PiPlusBold } from 'react-icons/pi';
@@ -25,7 +26,7 @@ const LINKS = [
 const THEME_PICKS = ['paper', 'sticker', 'botanical'];
 
 export const CHAPTERS = [
-  { id: 'claim', title: 'Claim your name', len: 14, captions: ['Type the name you want. merolink.me/miraclay is free.', 'Claim it and your page exists.'] },
+  { id: 'claim', title: 'Claim your name', len: 14, captions: [`Type the name you want. ${SITE_HOST}/miraclay is free.`, 'Claim it and your page exists.'] },
   { id: 'links', title: 'Add your links', len: 14, captions: ['Add a link: a title and where it goes.', 'Your page updates as you type. Nothing to publish.'] },
   { id: 'theme', title: 'Pick a theme', len: 14, captions: ['Try a look. Your links stay exactly where they are.', 'Settle on the one that feels like you.'] },
   { id: 'share', title: 'Share and see who taps', len: 16, captions: ['Copy your link into your bio, or print the QR code.', 'See views and taps for each link. These numbers are an example.'] },
@@ -51,7 +52,7 @@ function Pane({ ch, tick }) {
     return (
       <div className="grid gap-4">
         <Field label="Your address" hint="Letters, numbers, dashes and underscores.">
-          <Fake><span className="text-muted">merolink.me/</span>{typed}<span className={clsx('ml-px h-5 w-px bg-ink', tick % 2 ? 'opacity-100' : 'opacity-0')} /></Fake>
+          <Fake><span className="text-muted">{SITE_HOST}/</span>{typed}<span className={clsx('ml-px h-5 w-px bg-ink', tick % 2 ? 'opacity-100' : 'opacity-0')} /></Fake>
         </Field>
         <div className="flex items-center gap-3">
           <Button className={clsx('transition-transform', tick === 12 && 'scale-95')} variant={done ? 'primary' : 'secondary'}>Claim it</Button>
@@ -102,7 +103,7 @@ function Pane({ ch, tick }) {
   return (
     <div className="grid gap-4">
       <div className="flex items-center gap-2">
-        <Fake className="min-w-0 flex-1 font-mono text-sm"><span className="truncate">merolink.me/{HANDLE}</span></Fake>
+        <Fake className="min-w-0 flex-1 font-mono text-sm"><span className="truncate">{SITE_HOST}/{HANDLE}</span></Fake>
         <Button variant={copied ? 'secondary' : 'primary'} size="md" className={clsx(tick === 3 && 'scale-95')}>{copied ? <><PiCheckBold aria-hidden /> Copied</> : <><PiCopyBold aria-hidden /> Copy</>}</Button>
       </div>
       <Card className="grid gap-3 p-4">

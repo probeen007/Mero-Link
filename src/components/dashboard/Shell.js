@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { SITE_HOST } from '@/libs/site';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
@@ -46,7 +47,7 @@ function UrlPill() {
   return (
     <div className="flex min-w-0 items-center rounded-full border border-line bg-surface py-0.5 pl-3.5 pr-0.5">
       <a href={`/${uri}`} target="_blank" rel="noopener noreferrer" className="truncate text-sm font-medium hover:underline">
-        merolink.me/{uri}<span className="sr-only"> (opens in a new tab)</span>
+        {SITE_HOST}/{uri}<span className="sr-only"> (opens in a new tab)</span>
       </a>
       <button type="button" onClick={() => copyPageLink(uri)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-surface-2" aria-label="Copy profile link">
         <PiCopyBold aria-hidden />

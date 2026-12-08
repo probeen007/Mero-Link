@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       title="Privacy Policy"
       updated="November 1, 2026"
       art={<EmptyBox title="" className="w-full" />}
-      intro={<>This policy explains what Mero Link (&quot;we&quot;) collects when you use merolink.me, and what we do with it. The short version: we keep what is needed to run your page and nothing more, and we never sell your data.</>}
+      intro={<>This policy explains what Mero Link (&quot;we&quot;) collects when you use Mero Link, and what we do with it. The short version: we keep what is needed to run your page and nothing more, and we never sell your data.</>}
       sections={[
         {
           title: 'What we collect',
