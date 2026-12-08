@@ -158,34 +158,3 @@ export function QrStall({ className, title }) {
     </Art>
   );
 }
-
-// A hand holding a phone while a finger taps the third link.
-export function PhoneInHand({ className, title }) {
-  const body = 'M110 20h100a16 16 0 0 1 16 16v178a16 16 0 0 1-16 16H110a16 16 0 0 1-16-16V36a16 16 0 0 1 16-16Z';
-  return (
-    <Art viewBox="0 0 320 248" className={className} title={title}>
-      {(h) => (
-        <>
-          <g transform="rotate(-6 160 130)">
-            <Part d={body} ink="paper" sh="M200 20h10a16 16 0 0 1 16 16v178a16 16 0 0 1-16 16h-10z" shade={h.ink} />
-            <Part d="M104 28h112v8h-112Z" ink="paper" line={false} />
-            <Part d="M142 40h36a6 6 0 0 1 6 6v0h-48v0a6 6 0 0 1 6-6Z" ink="paper" line={false} />
-            <circle cx="160" cy="66" r="22" fill={h.coral} />
-            <Ink w={2.4}><circle cx="160" cy="66" r="16" /><I d="M138 94h44" /></Ink>
-            <Part d="M106 108h108v24H106Z" ink="lime" /><Part d="M106 140h108v24H106Z" ink="pink" /><Part d="M106 172h108v24H106Z" ink="sky" />
-            <Ink w={2}><circle cx="120" cy="120" r="4.5" /><circle cx="120" cy="152" r="4.5" /><circle cx="120" cy="184" r="4.5" /><I d="M134 120h50M134 152h38M134 184h58" /></Ink>
-          </g>
-          {/* gripping hand from below right: palm, four fingertips on the right edge, thumb across the left */}
-          <Part d="M196 240c-8-30-4-52 14-62l22-12c8-2 12 6 8 14l-10 24c-2 12 0 22 4 36Z" ink="s2" sh="M222 200c-2 12 0 26 6 40h-20c8-12 12-26 14-40z" shade={h.ink} />
-          {[[[222, 176], [238, 172]], [[220, 190], [238, 186]], [[218, 204], [236, 200]], [[214, 218], [230, 214]]].map((pts, i) => <Part key={i} d={limb(pts, 13, 11)} ink="s2" w={2} />)}
-          <Part d={limb([[180, 236], [150, 214], [118, 184]], 20, 14)} ink="s2" w={2} sh="M170 232l-8 6-14-18 10-4z" shade={h.ink} />
-          {/* tapping finger from the left */}
-          <Part d={limb([[10, 236], [40, 196], [80, 170], [108, 166]], 24, 13)} ink="s3" w={2} />
-          <Ink w={2.4}><I d="M94 160q8-6 14 0" /><circle cx="108" cy="168" r="11" /><circle cx="108" cy="168" r="19" opacity="0.6" /></Ink>
-          <Spot><F ink="butter" d="M270 70l4 8 8 4-8 4-4 8-4-8-8-4 8-4Z" /></Spot>
-          <Ink w={2.2}><I d="M256 40l10 10M284 46l-4 14M244 66l-14 4" /></Ink>
-        </>
-      )}
-    </Art>
-  );
-}
