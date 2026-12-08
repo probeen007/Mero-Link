@@ -29,14 +29,14 @@ export default function ThemeWall() {
           </button>
         ))}
       </div>
-      <ul key={tab.label} className="no-scrollbar -mx-4 flex scroll-px-4 snap-x gap-5 overflow-x-auto px-4 pb-6 pt-4 lg:mx-0 lg:px-0">
+      <ul key={tab.label} className="no-scrollbar -mx-4 flex scroll-px-4 snap-x gap-5 overflow-x-auto px-4 pb-4 pt-2 lg:mx-0 lg:px-0">
         {tab.keys.map((key, n) => (
-          <li key={key} className={clsx('shrink-0 snap-start', n % 2 ? 'lg:mt-8' : '')}>
+          <li key={key} className="shrink-0 snap-start">
             <Link href={`/themes#${key}`} className="group block">
-              <div className={clsx('overflow-hidden rounded-tile border-2 border-ink shadow-sticker transition group-hover:-translate-y-1', n % 2 ? 'lg:rotate-1' : 'lg:-rotate-1')}>
+              <div className="overflow-hidden rounded-tile border border-line shadow-lift transition-transform group-hover:-translate-y-1">
                 <ThemeThumb {...demoFor(key, n)} scale={0.44} />
               </div>
-              <p className="mt-3 font-display font-bold">{THEMES[key].name}</p>
+              <p className="mt-3 font-display font-semibold">{THEMES[key].name}</p>
               <p className="max-w-[172px] text-sm text-muted">{THEMES[key].vibe}</p>
             </Link>
           </li>

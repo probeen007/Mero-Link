@@ -14,7 +14,7 @@ export const USES = [
 
 const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
 
-// "@mira_clay" -> handle mira_clay, name Mira Clay. "Mira Gurung" -> handle miragurung. Everything is sanitised.
+// "@mira_clay" -> handle mira_clay, name Mira Clay. "Mira Clay" -> handle miraclay. Everything is sanitised.
 export function parseWho(input) {
   const s = String(input || '').trim().replace(/^@+/, '');
   const handle = s.toLowerCase().replace(/\s+/g, '').replace(/[^a-z0-9_-]/g, '').slice(0, 30);
