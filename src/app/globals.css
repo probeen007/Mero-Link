@@ -188,6 +188,12 @@
     background-size: 5px 5px;
   }
 }
+/* Reveal: content is visible by default; only browsers with scroll-driven animation fade it in. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: fade-up linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
 @keyframes ml-draw { to { stroke-dashoffset: 0; } }
 /* DrawOn: art-ink paths carry pathLength=1, so one dash length fits every stroke. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -204,11 +210,7 @@
 @layer utilities {
   /* Colourful sticker-palette wash; bright in light mode, a faint glow in dark. */
   .bg-hero {
-    background:
-      radial-gradient(38% 48% at 88% 18%, rgb(var(--sky) / calc(0.7 * var(--glow))), transparent 70%),
-      radial-gradient(34% 44% at 6% 72%, rgb(var(--pink) / calc(0.65 * var(--glow))), transparent 70%),
-      radial-gradient(30% 40% at 52% 100%, rgb(var(--lime) / calc(0.6 * var(--glow))), transparent 70%),
-      radial-gradient(28% 36% at 30% 4%, rgb(var(--butter) / calc(0.8 * var(--glow))), transparent 70%);
+    background: radial-gradient(50% 45% at 85% 8%, rgb(var(--accent) / calc(0.1 * var(--glow))), transparent 70%);
   }
   .bg-tint-sky { background-color: rgb(var(--sky) / calc(0.28 * var(--glow))); }
   .bg-tint-lime { background-color: rgb(var(--lime) / calc(0.3 * var(--glow))); }
