@@ -28,7 +28,9 @@ export default async function sitemap() {
     // Only profiles with something on them are worth indexing.
     const profiles = await Page.find({ 'links.0': { $exists: true } })
       .select('uri updatedAt').sort({ updatedAt: -1 }).limit(45000).lean();
+    // Skip legacy URIs that are not valid usernames (some old ones are email addresses: never publish those).
     for (const p of profiles) {
+      if (!/^[A-Za-z0-9_-]{3,30}$/.test(p.uri)) continue;
       pages.push({ url: `${SITE_URL}/${p.uri}`, lastModified: p.updatedAt, changeFrequency: 'weekly', priority: 0.6 });
     }
   } catch (error) {
