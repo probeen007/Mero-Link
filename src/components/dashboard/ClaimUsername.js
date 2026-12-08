@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { SITE_HOST } from '@/libs/site';
 import { useRouter } from 'next/navigation';
 import { PiCheckCircleFill, PiXCircleFill, PiCircleNotchBold, PiArrowRightBold } from 'react-icons/pi';
 import grabUsername, { checkUsername } from '@/actions/grabUsername';
@@ -15,7 +16,7 @@ const NAME_OK = /^[a-z0-9_-]{3,30}$/;
 function Sign({ value, className = '' }) {
   return (
     <div className={`-rotate-3 border-2 border-ink bg-white px-6 py-4 text-on-sticker shadow-sticker ${className}`}>
-      <p className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">merolink.me/</p>
+      <p className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{SITE_HOST}/</p>
       <p className="break-all font-display text-2xl font-extrabold tracking-tight text-accent-text sm:text-3xl">{value || 'you'}</p>
     </div>
   );
@@ -92,7 +93,7 @@ export default function ClaimUsername({ name }) {
             <input type="hidden" name="theme" value={theme} />
             <label htmlFor="username" className="text-sm font-medium">Your username</label>
             <div className="mt-1.5 flex items-center rounded-2xl border-2 border-ink bg-surface pl-4 shadow-sticker focus-within:ring-4 focus-within:ring-accent/25">
-              <span className="text-sm font-semibold text-muted sm:text-base">merolink.me/</span>
+              <span className="text-sm font-semibold text-muted sm:text-base">{SITE_HOST}/</span>
               <input
                 id="username"
                 name="username"
@@ -115,7 +116,7 @@ export default function ClaimUsername({ name }) {
             </div>
             <p id="username-status" className="mt-2 min-h-5 text-sm" role="status">
               {error ? <span className="text-red-600 dark:text-red-400">{error}</span>
-                : ok ? <span className="text-emerald-700 dark:text-emerald-400">merolink.me/{value} is free. It can be yours.</span>
+                : ok ? <span className="text-emerald-700 dark:text-emerald-400">{SITE_HOST}/{value} is free. It can be yours.</span>
                 : check && check !== 'checking' ? <span className="text-red-600 dark:text-red-400">{check.message}</span>
                 : <span className="text-muted">3 to 30 letters, numbers, dashes or underscores.</span>}
             </p>

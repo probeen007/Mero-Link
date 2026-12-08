@@ -1,4 +1,5 @@
 import { PiCheckBold } from 'react-icons/pi';
+import { SITE_HOST } from '@/libs/site';
 import JsonLd from '@/components/JsonLd';
 import { Button } from '@/components/ui';
 import { PriceTag, InRegister, Print } from '@/components/art';
@@ -15,7 +16,7 @@ export const metadata = pageMeta({
 });
 
 const FREE = [
-  'Your own merolink.me/name',
+  `Your own ${SITE_HOST}/name`,
   'Unlimited links, section headers and featured links',
   `All ${N} animated themes`,
   'Theme builder: colors, fonts, buttons, backgrounds',

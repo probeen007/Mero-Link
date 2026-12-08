@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { signOut } from 'next-auth/react';
 import { PiCopyBold, PiDownloadSimpleBold, PiShareNetworkBold, PiSealCheckFill, PiSignOutBold, PiEnvelopeSimpleBold } from 'react-icons/pi';
 import { Button, Card, Field } from '@/components/ui';
-import { VERIFY_EMAIL } from '@/libs/site';
+import { SITE_URL, VERIFY_EMAIL } from '@/libs/site';
 import { useEditor } from './EditorProvider';
 import IdCard from './IdCard';
 import { markShared } from './storage';
@@ -15,7 +15,7 @@ function Counter({ value, max }) {
 
 function ShareCard() {
   const { uri } = useEditor();
-  const url = `https://merolink.me/${uri}`;
+  const url = `${SITE_URL}/${uri}`;
   const [qr, setQr] = useState('');
 
   useEffect(() => {

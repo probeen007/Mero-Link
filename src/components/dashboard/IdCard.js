@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { SITE_HOST, SITE_URL } from '@/libs/site';
 import toast from 'react-hot-toast';
 import { PiDownloadSimpleBold, PiShareNetworkBold } from 'react-icons/pi';
 import { Button, Skeleton } from '@/components/ui';
@@ -14,7 +15,7 @@ export default function IdCard() {
   const [loaded, setLoaded] = useState(false);
 
   const share = async () => {
-    const url = `https://merolink.me/${uri}`;
+    const url = `${SITE_URL}/${uri}`;
     try {
       if (navigator.canShare) {
         const blob = await (await fetch(src)).blob();
@@ -41,7 +42,7 @@ export default function IdCard() {
       <div className="relative">
         {!loaded && <Skeleton className="absolute inset-0 min-h-40" />}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={`Digital ID card for merolink.me/${uri}, with a QR code to your page`} onLoad={() => setLoaded(true)}
+        <img src={src} alt={`Digital ID card for ${SITE_HOST}/${uri}, with a QR code to your page`} onLoad={() => setLoaded(true)}
           className="relative w-full rounded-tile border border-line shadow-lift" />
       </div>
       <div className="grid gap-3">

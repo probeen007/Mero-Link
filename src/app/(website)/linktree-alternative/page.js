@@ -1,4 +1,5 @@
 import JsonLd from '@/components/JsonLd';
+import { SITE_HOST } from '@/libs/site';
 import HeroForm from '@/components/forms/HeroForm';
 import Reveal from '@/components/marketing/Reveal';
 import { Button } from '@/components/ui';
@@ -28,13 +29,13 @@ const ASK = [
   ['Can I see my page while I edit it?', 'Yes. The real page sits beside the editor and updates as you type, and changes save on their own.'],
   ['Can videos and music play on the page?', 'Yes, for YouTube, Vimeo, Spotify and TikTok.'],
   ['Do I get numbers for each link?', 'Yes. Views, taps and click rate per link, free.'],
-  ['Can I use my own domain?', 'Not yet. Your page lives at merolink.me/yourname.'],
+  ['Can I use my own domain?', `Not yet. Your page lives at ${SITE_HOST}/yourname.`],
   ['What does it cost?', 'Nothing. Mero Link is free and has no paid plans.'],
   ['Can I take my links with me?', 'Your links are text and URLs, so you can copy them out at any time.'],
 ];
 
 const MOVE = [
-  ['Claim your name', 'Sign in with Google and pick merolink.me/yourname.'],
+  ['Claim your name', `Sign in with Google and pick ${SITE_HOST}/yourname.`],
   ['Copy your links over', 'Paste each link into the editor. Drag to put them in order.'],
   ['Pick a theme', 'Try a few. Your links stay where they are.'],
   ['Swap the bio link', 'Change the link in your Instagram, TikTok and YouTube bios when you are happy.'],
