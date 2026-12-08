@@ -10,3 +10,44 @@
 /* Blinking caret in the empty address field. Under reduced motion the global rule stops it, so it stays visible. */
 .ml-caret { animation: ml-caret 1.1s steps(1) infinite; }
 @keyframes ml-caret { 50% { opacity: 0; } }
+
+@keyframes ml-fade { from { opacity: 0; } }
+
+/* Soft drift for the pages behind the hero page. Static under reduced motion (global rule). */
+@keyframes ml-bob { 50% { transform: translateY(6px); } }
+.ml-bob { animation: ml-bob 9s ease-in-out infinite; }
+
+/* One-shot pixelfx sheet (a single row of frames). The element is re-created for each play. */
+.ml-spr {
+  width: var(--fw); height: var(--fh); margin: calc(var(--fh) / -2) 0 0 calc(var(--fw) / -2);
+  background: var(--sheet) 0 0 / auto 100% no-repeat; image-rendering: pixelated;
+  animation: ml-spr var(--dur) steps(var(--n)) 1 forwards;
+}
+@keyframes ml-spr { to { background-position-x: calc(var(--fw) * var(--n) * -1); } }
+@media (prefers-reduced-motion: reduce) { .ml-spr { display: none; } }
+
+/* Strip depth: two lanes of cards drift in opposite directions as the page scrolls past. CSS only. */
+@keyframes ml-drift { from { transform: translateY(var(--dy)); } to { transform: translateY(calc(var(--dy) * -1)); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ml-lane { animation: ml-drift linear both; animation-timeline: view(); animation-range: cover; }
+  }
+}
+
+/* Annotation lines draw in and the notes fade in as the block scrolls into view. */
+@keyframes ml-draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ml-note-in { from { opacity: 0; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ml-line { stroke-dasharray: 1; animation: ml-draw-line linear both; animation-timeline: view(); animation-range: entry calc(30% + var(--i) * 6%) entry calc(60% + var(--i) * 6%); }
+    .ml-note { animation: ml-note-in linear both; animation-timeline: view(); animation-range: entry calc(45% + var(--i) * 6%) entry calc(70% + var(--i) * 6%); }
+  }
+}
+
+/* Words of the free statement rise in one after another while it scrolls into view. */
+@keyframes ml-word { from { opacity: 0; transform: translateY(0.4em); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ml-word { display: inline-block; animation: ml-word linear both; animation-timeline: view(); animation-range: entry calc(5% + var(--i) * 7%) entry calc(35% + var(--i) * 7%); }
+  }
+}

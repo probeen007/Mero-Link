@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import HeroForm from '@/components/forms/HeroForm';
+import HeroStack from '@/components/marketing/HeroStack';
 import Strip from '@/components/marketing/Strip';
+import Words from '@/components/marketing/Words';
+import LiveEditor from '@/components/marketing/LiveEditor';
 import AddressHolds from '@/components/marketing/AddressHolds';
 import ThemeWall from '@/components/marketing/ThemeWall';
 import JsonLd from '@/components/JsonLd';
@@ -23,31 +26,47 @@ export default function Home() {
     <>
       <JsonLd data={[softwareLd, faqLd(HOME_FAQ)]} />
 
-      <section className="shell pb-14 pt-12 sm:pt-16 lg:pb-16 lg:pt-20">
-        <h1 className="sr-only">Mero Link: the one link that is you</h1>
-        <HeroForm size="xl">
-          <p className="mt-6 max-w-lg text-lg text-muted">One link to your socials, shop, music and contact details.</p>
-        </HeroForm>
+      <section className="shell grid items-center gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-[11fr_9fr] lg:gap-8 lg:pb-16 lg:pt-16">
+        <div>
+          <h1 className="animate-fade-up font-display text-[clamp(2.5rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-balance">
+            One link that is you
+          </h1>
+          <p className="mt-5 max-w-md animate-fade-up text-lg text-muted [animation-delay:.1s]">
+            Your socials, shop, music, work and contact details behind one address with your name.
+          </p>
+          <HeroForm className="mt-8 animate-fade-up [animation-delay:.2s]" />
+        </div>
+        <HeroStack />
       </section>
 
-      <Strip />
+      <div className="animate-fade-up [animation-delay:.7s]"><Strip /></div>
 
-      <section className="shell py-24 lg:py-32" aria-labelledby="holds-h">
-        <AddressHolds heading={<h2 id="holds-h" className={`${H2} max-w-xs lg:sticky lg:top-28`}>What one address holds</h2>} />
+      <section className="shell pt-24 lg:pt-32" aria-labelledby="live-h">
+        <h2 id="live-h" className={`${H2} mb-12`}>Change anything</h2>
+        <LiveEditor />
       </section>
 
-      <section className="shell pb-24 lg:pb-32" aria-labelledby="themes-h">
+      <section className="shell pt-24 lg:pt-32" aria-labelledby="holds-h">
+        <AddressHolds heading={(
+          <div className="lg:sticky lg:top-28">
+            <h2 id="holds-h" className={`${H2} max-w-xs`}>What one address holds</h2>
+            <p className="mt-4 max-w-xs text-muted">Videos and music from YouTube, Vimeo, Spotify and TikTok play on the page too.</p>
+          </div>
+        )} />
+      </section>
+
+      <section className="shell pt-24 lg:pt-32" aria-labelledby="themes-h">
         <h2 id="themes-h" className={`${H2} max-w-3xl`}>A look for every kind of page</h2>
         <p className="mb-10 mt-4 max-w-xl text-lg text-muted">{THEME_KEYS.length} themes. Pick one, then change any colour, font or button.</p>
         <ThemeWall />
       </section>
 
-      <section className="border-y border-line py-24 lg:py-32" aria-label="Free">
+      <section className="mt-24 border-y border-line py-24 text-center lg:mt-32 lg:py-32" aria-label="Free">
         <div className="shell">
-          <p className="font-display text-[clamp(2.5rem,9vw,7.5rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-balance">
-            Free. No plans, no trial, no card.
+          <p className="mx-auto max-w-5xl font-display text-[clamp(2.5rem,8vw,6.5rem)] font-semibold leading-[1] tracking-[-0.045em] text-balance">
+            <Words text="Free. No plans, no trial, no card." />
           </p>
-          <p className="mt-6 max-w-md text-lg text-muted">Every theme, the editor, videos, QR codes and analytics are included.</p>
+          <p className="mx-auto mt-8 max-w-md text-lg text-muted">Every theme, the editor, videos, QR codes and analytics are included.</p>
         </div>
       </section>
 
