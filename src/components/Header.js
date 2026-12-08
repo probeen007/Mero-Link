@@ -6,7 +6,6 @@ import { useSession } from 'next-auth/react';
 import clsx from 'clsx';
 import { PiListBold, PiXBold } from 'react-icons/pi';
 import { Button, Logo } from '@/components/ui';
-import Pattern from '@/components/art/patterns';
 import ThemeToggle from '@/components/ThemeToggle';
 
 const NAV = [
@@ -16,12 +15,8 @@ const NAV = [
   { href: '/about', label: 'About' },
 ];
 
-// Hand-drawn underline under the current page.
-const Squiggle = () => (
-  <svg aria-hidden viewBox="0 0 40 6" className="absolute inset-x-3 -bottom-0.5 h-1.5 w-[calc(100%-1.5rem)] text-accent" preserveAspectRatio="none">
-    <path d="M1 3.5C6 .5 9 6 14 3s8 2.5 13 0 8 2 12-.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-  </svg>
-);
+// Underline under the current page.
+const Underline = () => <span aria-hidden className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-accent" />;
 
 export default function Header() {
   const { status } = useSession();
@@ -53,7 +48,7 @@ export default function Header() {
   return (
     // No backdrop-filter while the menu is open: it would make the header the
     // containing block for the fixed menu panel.
-    <header ref={headerRef} className={clsx('sticky top-0 z-40 border-b-2 border-ink', open ? 'bg-bg' : 'bg-bg/85 backdrop-blur-md')}>
+    <header ref={headerRef} className={clsx('sticky top-0 z-40 border-b border-line', open ? 'bg-bg' : 'bg-bg/85 backdrop-blur-md')}>
       <div className="shell flex h-16 items-center gap-6">
         <Link href="/" aria-label="Mero Link home" className="shrink-0"><Logo /></Link>
 
@@ -61,7 +56,7 @@ export default function Header() {
           {NAV.map(({ href, label }) => (
             <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}
               className={clsx('relative whitespace-nowrap rounded-full px-3.5 py-2 text-[15px] font-semibold transition-colors hover:bg-ink/5', path === href ? 'text-ink' : 'text-muted hover:text-ink')}>
-              {label}{path === href && <Squiggle />}
+              {label}{path === href && <Underline />}
             </Link>
           ))}
         </nav>
@@ -73,7 +68,7 @@ export default function Header() {
           ) : (
             <>
               <Button href="/login" variant="ghost">Log in</Button>
-              <Button href="/login">Claim your link</Button>
+              <Button href="/login" variant="solid">Claim your link</Button>
             </>
           )}
         </div>
@@ -91,13 +86,12 @@ export default function Header() {
             <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}
               className={clsx('flex min-h-[56px] items-center rounded-tile px-4 font-display text-2xl font-bold hover:bg-surface-2', path === href && 'bg-surface-2')}>{label}</Link>
           ))}
-          <div aria-hidden className="my-4 h-[30px] shrink-0"><Pattern kind="bunting" /></div>
           <div className="mt-auto grid gap-3">
             {authed ? (
               <Button href="/account" variant="ink" size="lg">Dashboard</Button>
             ) : (
               <>
-                <Button href="/login" size="lg">Claim your link</Button>
+                <Button href="/login" variant="solid" size="lg">Claim your link</Button>
                 <Button href="/login" variant="secondary" size="lg">Log in</Button>
               </>
             )}

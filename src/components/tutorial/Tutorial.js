@@ -35,11 +35,11 @@ function stateFor(ch, tick) {
   const typed = HANDLE.slice(0, Math.max(0, tick - 1));
   if (ch === 0) {
     const claimed = tick >= 12;
-    return { name: claimed ? 'Mira Gurung' : typed || 'Your name', photo: claimed, links: [], theme: 'paper', bio: claimed ? 'Hand-thrown ceramics from a tiny studio near Durbar Square.' : '' };
+    return { name: claimed ? 'Mira Clay' : typed || 'Your name', photo: claimed, links: [], theme: 'paper', bio: claimed ? 'Hand-thrown ceramics from a small studio.' : '' };
   }
   const count = ch === 1 ? (tick >= 11 ? 3 : tick >= 7 ? 2 : tick >= 3 ? 1 : 0) : 3;
   const theme = ch === 1 ? 'paper' : ch === 2 ? THEME_PICKS[tick >= 9 ? 2 : tick >= 4 ? 1 : 0] : 'botanical';
-  return { name: 'Mira Gurung', photo: true, links: LINKS.slice(0, count), theme, count, bio: 'Hand-thrown ceramics from a tiny studio near Durbar Square.' };
+  return { name: 'Mira Clay', photo: true, links: LINKS.slice(0, count), theme, count, bio: 'Hand-thrown ceramics from a small studio.' };
 }
 
 const Fake = ({ children, className }) => <div className={clsx('flex h-11 items-center rounded-field border border-line bg-bg px-3.5 text-[15px] font-medium', className)}>{children}</div>;
@@ -145,7 +145,7 @@ export default function Tutorial({ className }) {
 
   return (
     <div ref={boxRef} className={clsx('mx-auto w-full max-w-4xl', className)}>
-      <div aria-hidden inert className="grid items-center gap-6 rounded-panel border-2 border-ink bg-surface p-5 shadow-sticker sm:p-8 md:grid-cols-[minmax(0,1fr)_15rem]">
+      <div aria-hidden inert className="grid items-center gap-6 rounded-panel border border-line bg-surface p-5 shadow-lift sm:p-8 md:grid-cols-[minmax(0,1fr)_15rem]">
         <div className="min-h-[12rem] min-w-0">
           <p className="mb-4 font-display text-xl font-bold">{c.title}</p>
           <Pane ch={s.ch} tick={s.tick} />

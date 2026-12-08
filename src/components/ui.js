@@ -5,6 +5,7 @@ import clsx from 'clsx';
 
 const BUTTON_VARIANTS = {
   primary: 'bg-accent text-accent-ink sticker',
+  solid: 'bg-accent text-accent-ink hover:brightness-95',
   ink: 'bg-ink text-bg hover:bg-ink/85',
   secondary: 'bg-surface text-ink border border-line hover:border-ink/40',
   ghost: 'text-ink hover:bg-ink/5',

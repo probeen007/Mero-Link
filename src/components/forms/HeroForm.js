@@ -1,13 +1,14 @@
 'use client';
+import { SITE_HOST } from '@/libs/site';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { signIn, useSession } from 'next-auth/react';
 import clsx from 'clsx';
 import { PiArrowRightBold } from 'react-icons/pi';
 
-const SAMPLES = ['aarya', 'rohanbeats', 'miraclay', 'kathmandueats', 'yourname'];
+const SAMPLES = ['aarya', 'rohanbeats', 'miraclay', 'studiomora', 'yourname'];
 
-export default function HeroForm({ className, dark = false }) {
+export default function HeroForm({ className }) {
   const router = useRouter();
   const { status } = useSession();
   const [value, setValue] = useState('');
@@ -34,10 +35,9 @@ export default function HeroForm({ className, dark = false }) {
 
   return (
     <form onSubmit={onSubmit} className={clsx('w-full max-w-lg', className)}>
-      <div className={clsx('flex flex-col gap-2 rounded-[22px] border-2 border-ink p-1.5 shadow-sticker sm:flex-row sm:items-center',
-        dark ? 'bg-white text-on-sticker' : 'bg-surface')}>
+      <div className="flex flex-col gap-2 rounded-3xl border border-line bg-surface p-1.5 shadow-lift focus-within:border-ink/40 sm:flex-row sm:items-center sm:rounded-full">
         <label className="flex min-w-0 flex-1 items-center px-3.5">
-          <span className="shrink-0 font-semibold opacity-60">merolink.me/</span>
+          <span className="shrink-0 font-medium text-muted">{SITE_HOST}/</span>
           <input
             value={value}
             onChange={(e) => setValue(e.target.value.replace(/\s/g, ''))}
@@ -46,11 +46,10 @@ export default function HeroForm({ className, dark = false }) {
             autoCapitalize="none"
             spellCheck={false}
             maxLength={30}
-            className="h-12 min-w-0 flex-1 bg-transparent font-semibold outline-none placeholder:opacity-40"
+            className="h-12 min-w-0 flex-1 bg-transparent font-medium outline-none placeholder:text-muted/70"
           />
         </label>
-        <button type="submit" className={clsx('inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-2xl px-6 font-semibold transition-transform hover:-translate-y-0.5 active:translate-y-0',
-          dark ? 'bg-[#111014] text-white' : 'bg-accent text-accent-ink')}>
+        <button type="submit" className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 font-semibold text-accent-ink transition-[filter] hover:brightness-95">
           Claim it <PiArrowRightBold aria-hidden />
         </button>
       </div>
