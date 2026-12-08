@@ -11,6 +11,7 @@ import { THEME_KEYS } from '@/libs/themes';
 import { HOME_FAQ } from '@/libs/faq';
 import { faqLd, softwareLd } from '@/libs/structuredData';
 import { pageMeta } from '@/libs/seo';
+import { SITE_HOST } from '@/libs/site';
 
 export const metadata = pageMeta({
   title: 'Mero Link: Free link in bio with animated themes',
@@ -41,7 +42,7 @@ export default function Home() {
           <h2 id="id-h" className={H2}>Everything you are online, connected</h2>
           <p className={LEAD}>People find you in five different apps. Give them one page that has all of it.</p>
           <p className="mt-8 inline-flex h-12 items-center rounded-full border border-line bg-surface px-5 font-mono text-sm shadow-lift">
-            <span className="text-muted">merolink.me/</span><span className="font-semibold">yourname</span>
+            <span className="text-muted">{SITE_HOST}/</span><span className="font-semibold">yourname</span>
           </p>
         </Reveal>
         <Reveal><Identity /></Reveal>

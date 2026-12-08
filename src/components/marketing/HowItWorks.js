@@ -1,8 +1,9 @@
+import { SITE_HOST } from '@/libs/site';
 import { PiAtBold, PiLinkBold, PiPaletteBold, PiShareFatBold } from 'react-icons/pi';
 import Reveal from './Reveal';
 
 const STEPS = [
-  { icon: PiAtBold, title: 'Claim your name', text: 'Sign in with Google and pick merolink.me/yourname. Your page exists straight away.' },
+  { icon: PiAtBold, title: 'Claim your name', text: `Sign in with Google and pick ${SITE_HOST}/yourname. Your page exists straight away.` },
   { icon: PiLinkBold, title: 'Add your links', text: 'Each link has a title and a destination. Reorder them by dragging.' },
   { icon: PiPaletteBold, title: 'Pick a theme', text: 'Choose a look, then change colours, fonts and buttons. Your links stay put.' },
   { icon: PiShareFatBold, title: 'Share it', text: 'Copy the link into your bio, or print the QR code. Check taps per link in analytics.' },

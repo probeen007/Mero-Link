@@ -1,4 +1,5 @@
 'use client';
+import { SITE_HOST } from '@/libs/site';
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { PiArrowRightBold, PiVideoCameraBold, PiMusicNotesBold, PiBriefcaseBold, PiGameControllerBold, PiHeartBold, PiBarbellBold, PiForkKnifeBold } from 'react-icons/pi';
@@ -42,12 +43,12 @@ export default function HeroPreview({ children }) {
             />
             <Button href={href} variant="solid" size="lg" className="h-12">Claim it <PiArrowRightBold aria-hidden /></Button>
           </div>
-          <p className="mt-3 text-sm text-muted">merolink.me/<b className="font-semibold text-ink">{who.handle || 'yourname'}</b>. Free. Nothing is saved until you sign in.</p>
+          <p className="mt-3 text-sm text-muted">{SITE_HOST}/<b className="font-semibold text-ink">{who.handle || 'yourname'}</b>. Free. Nothing is saved until you sign in.</p>
         </form>
       </div>
 
       <div className="mx-auto w-full max-w-[32rem]">
-        <p className="sr-only" aria-live="polite">Preview of merolink.me/{who.handle || 'yourname'} for a {use.label} page.</p>
+        <p className="sr-only" aria-live="polite">Preview of {SITE_HOST}/{who.handle || 'yourname'} for a {use.label} page.</p>
         <div className="relative h-[27rem] overflow-hidden rounded-panel border border-line bg-surface-2 bg-[radial-gradient(60%_55%_at_50%_28%,rgb(var(--accent)/0.12),transparent)] sm:h-[33rem]">
           <div key={useKey} className="ml-initials absolute inset-x-0 top-8 flex animate-fade-up justify-center [mask-image:linear-gradient(to_bottom,black_78%,transparent)]"
             style={{ '--ini': JSON.stringify(who.initials) }} aria-hidden>

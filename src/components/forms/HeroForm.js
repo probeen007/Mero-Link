@@ -1,4 +1,5 @@
 'use client';
+import { SITE_HOST } from '@/libs/site';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { signIn, useSession } from 'next-auth/react';
@@ -36,7 +37,7 @@ export default function HeroForm({ className }) {
     <form onSubmit={onSubmit} className={clsx('w-full max-w-lg', className)}>
       <div className="flex flex-col gap-2 rounded-3xl border border-line bg-surface p-1.5 shadow-lift focus-within:border-ink/40 sm:flex-row sm:items-center sm:rounded-full">
         <label className="flex min-w-0 flex-1 items-center px-3.5">
-          <span className="shrink-0 font-medium text-muted">merolink.me/</span>
+          <span className="shrink-0 font-medium text-muted">{SITE_HOST}/</span>
           <input
             value={value}
             onChange={(e) => setValue(e.target.value.replace(/\s/g, ''))}
